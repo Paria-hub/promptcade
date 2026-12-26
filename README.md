@@ -105,9 +105,10 @@ Your `preferences.md` stays in place.
 | `/promptcade approve` | Records the approved step |
 | `/promptcade status` | Sums up where the project stands |
 | `/promptcade studio [feature]` | Takes an important feature through design, art, code, sound and QA, one gate at a time |
+| `/promptcade short` | Talks too much? Shorter answers; `normal` to go back |
 | `/promptcade language [english or french]` | Sets the language of the explanations |
 
-The French names work too: `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan`, `studio`, `langue`.
+The French names work too: `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan`, `studio`, `court`, `normal`, `langue`.
 
 Creating and reading several chats requires the Claude app. Elsewhere, Promptcade gives you the list and the messages to paste.
 
