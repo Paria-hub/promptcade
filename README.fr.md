@@ -14,6 +14,8 @@
 
 **Statut** : PRE ALPHA TEST · **Dépendances** : aucune · **Licence** : MIT
 
+**Expliqué en français ou en anglais, au choix.** Les mots-clés sont toujours en anglais. Promptcade répond dans la langue où tu écris, ou dans celle que tu choisis avec `/promptcade langue français` ou `/promptcade langue anglais`. Les fichiers du lexique sont écrits en français, et Promptcade traduit ce qu'il cite.
+
 Les modèles de prompts sont des points de départ, pas encore éprouvés. Les retours sont bienvenus.
 
 ## Exemple
@@ -104,8 +106,9 @@ Ton fichier `preferences.md` reste en place.
 | `/promptcade lot` | Enchaîne plusieurs petites étapes |
 | `/promptcade valide` | Enregistre l'étape validée |
 | `/promptcade bilan` | Résume où en est le projet |
+| `/promptcade langue [français ou anglais]` | Choisit la langue des explications |
 
-Les noms anglais marchent aussi : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`.
+Les noms anglais marchent aussi : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `language`.
 
 La création et la lecture de plusieurs chats demandent l'application Claude. Ailleurs, Promptcade donne la liste et les messages à coller.
 

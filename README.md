@@ -14,7 +14,7 @@
 
 **Status**: PRE ALPHA TEST · **Dependencies**: none · **License**: MIT
 
-The lexicon and instructions are written in French; the technical terms are in English, and answers follow your language. The prompt templates are starting points and still need field testing. Feedback is welcome.
+**Explained in French or English, you choose.** The keywords are always in English. Promptcade answers in the language you write in, or in the one you set with `/promptcade language english` or `/promptcade language french`. The lexicon files themselves are written in French, and Promptcade translates what it quotes. The prompt templates are starting points and still need field testing. Feedback is welcome.
 
 ## Example
 
@@ -104,8 +104,9 @@ Your `preferences.md` stays in place.
 | `/promptcade batch` | Chains several small steps |
 | `/promptcade approve` | Records the approved step |
 | `/promptcade status` | Sums up where the project stands |
+| `/promptcade language [english or french]` | Sets the language of the explanations |
 
-The French names work too: `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan`.
+The French names work too: `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan`, `langue`.
 
 Creating and reading several chats requires the Claude app. Elsewhere, Promptcade gives you the list and the messages to paste.
 
