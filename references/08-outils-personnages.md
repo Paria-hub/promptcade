@@ -1,0 +1,69 @@
+# 08 · Outils gratuits pour les personnages
+
+Tout ce qui est listé ici se télécharge et s’utilise gratuitement. Écartés : Hunyuan3D (licence non valable en Europe) et les outils sans licence claire.
+
+Dépôts et licences vérifiés le 26/12/2026. Relire la licence avant de vendre un jeu : elle peut changer.
+Une licence GPL/AGPL porte sur l'OUTIL. Pour les modèles exportés, lire la page de licence de l'outil.
+
+## Créer un personnage
+| Outil | Usage | Licence | À savoir |
+|---|---|---|---|
+| [MPFB2](https://github.com/makehumancommunity/mpfb2) | Humain réaliste dans Blender | Code GPLv3, assets de base annoncés CC0 | Actif. Premier choix réaliste |
+| [CharMorph](https://github.com/Upliner/CharMorph) | Humain paramétrable dans Blender | Mixte (dont AGPL) | Dernier commit octobre 2024 |
+| [LPC Spritesheet Generator](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator) | Perso pixel art 2D animé | Code GPL-3.0, images sous diverses licences ouvertes | Crédits des artistes souvent obligatoires |
+| [Pixelorama](https://github.com/Orama-Interactive/Pixelorama) | Dessin et animation pixel art | MIT | Actif |
+| [VRM Add-on for Blender](https://github.com/saturday06/VRM-Addon-for-Blender) | Avatars anime VRM | MIT ou GPL-3.0 | Actif |
+| [UniVRM](https://github.com/vrm-c/UniVRM) | VRM dans Unity | MIT | Actif |
+| [three-vrm](https://github.com/pixiv/three-vrm) | VRM dans three.js | MIT | Actif |
+
+## Générer un modèle 3D par IA (en local)
+| Outil | Usage | Licence | À savoir |
+|---|---|---|---|
+| [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | Image vers 3D | MIT (dépôt) | Demande une grosse carte graphique |
+| [TripoSR](https://github.com/VAST-AI-Research/TripoSR) | Image vers 3D rapide | MIT | Plus ancien, moins détaillé |
+
+## Rig et animation
+| Outil | Usage | Licence | À savoir |
+|---|---|---|---|
+| [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Rig + animations dans le navigateur | Code MIT, art CC0 | Le plus simple pour débuter |
+| [UniRig](https://github.com/VAST-AI-Research/UniRig) | Rig automatique par IA, même créatures | MIT | GPU NVIDIA, 8 Go de VRAM minimum annoncés |
+| [GameRig](https://github.com/Arminando/GameRig) | Rig Blender prêt pour moteur | GPL-2.0 | Basé sur Rigify |
+| [FreeMoCap](https://github.com/freemocap/freemocap) | Capture de mouvement par webcam | AGPL-3.0 | Actif |
+| [kimodo_motion](https://github.com/atticus-lv/kimodo_motion) | Texte vers animation dans Blender | GPL-3.0 | Le modèle NVIDIA a sa propre licence |
+| [MotionMatching](https://github.com/JLPM22/MotionMatching) | Motion matching pour Unity | MIT | Actif en 2026 |
+
+## Voix et visage
+| Outil | Usage | Licence | À savoir |
+|---|---|---|---|
+| [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Formes de bouche depuis un son | Voir LICENSE.md du dépôt | Idéal en 2D |
+| [uLipSync](https://github.com/hecomi/uLipSync) | Lèvres en temps réel, Unity | MIT | |
+
+## Alléger et préparer
+| Outil | Usage | Licence | À savoir |
+|---|---|---|---|
+| [Instant Meshes](https://github.com/wjakob/instant-meshes) | Retopologie automatique | Voir licence du dépôt | Ancien (2019), encore utilisable |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer) | Alléger les modèles | MIT | Actif |
+| [glTF Transform](https://github.com/donmccurdy/glTF-Transform) | Optimiser les GLB pour le web | MIT | Actif |
+
+## Contrôleurs et hitbox
+| Outil | Usage | Licence | À savoir |
+|---|---|---|---|
+| [ecctrl](https://github.com/pmndrs/ecctrl) | Déplacement de perso, web | MIT | React Three Fiber |
+| [RaycastHitboxV4](https://github.com/Swordphin/raycastHitboxRbxl) | Hitbox d'épée Roblox | MIT | Dépôt inchangé depuis 2021 |
+
+## Relier Claude aux logiciels (MCP)
+| Outil | Pour | Licence | À savoir |
+|---|---|---|---|
+| [MCP for Blender](https://github.com/ahujasid/blender-mcp) | Blender | GPL-3.0 | Le plus connu. ⚠ Certaines fonctions coûtent des crédits, voir `06-moteurs.md` › Blender MCP |
+| [MCP for Unity](https://github.com/CoplayDev/unity-mcp) | Unity | MIT | Communautaire |
+| [Godot AI](https://github.com/hi-godot/godot-ai) | Godot | MIT | Communautaire |
+| [Roblox Studio MCP](https://create.roblox.com/docs/studio/mcp) | Roblox | Intégré à Studio | Officiel. L'ancien dépôt GitHub est archivé |
+| Unreal MCP plugin | Unreal 5.8 | Inclus dans le moteur | Officiel, expérimental |
+| [game-assets](https://github.com/Rare-Works/game-assets) | Chercher des assets libres | MIT | Vérifie les licences CC0 / CC-BY |
+
+## Packs gratuits et listes
+- [Quaternius Universal Animation Library](https://quaternius.itch.io/universal-animation-library) : plus de 120 animations humanoïdes, CC0 selon sa page
+- [KayKit Character Animations](https://kaylousberg.itch.io/kaykit-character-animations) : animations stylisées, CC0
+- [magictools](https://github.com/ellisonleao/magictools) : grande liste de ressources de jeu
+- [awesome-3d-skills](https://github.com/zhuyansen/awesome-3d-skills) : MCP et skills 3D pour IA
+

@@ -1,0 +1,23 @@
+# Protection : tout est refusé, sauf les fichiers de Promptcade.
+# Une note personnelle posée ici par erreur ne partira pas sur GitHub.
+/*
+!/.gitignore
+!/SKILL.md
+!/README.md
+!/README.fr.md
+!/assets/
+/assets/*
+!/assets/prompt-dark.svg
+!/assets/prompt-light.svg
+!/LICENSE
+!/CONTRIBUTING.md
+!/.github/
+/.github/*
+!/.github/ISSUE_TEMPLATE/
+/.github/ISSUE_TEMPLATE/*
+!/.github/ISSUE_TEMPLATE/bug_report.md
+!/.github/ISSUE_TEMPLATE/prompt_result.md
+!/.github/ISSUE_TEMPLATE/keyword.md
+!/references/
+/references/*
+!/references/[0-9][0-9]-*.md
