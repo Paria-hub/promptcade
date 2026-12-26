@@ -12,9 +12,10 @@ Goal: one idea, one approval, then the steps follow one another. Few messages, n
 | `/promptcade batch` | Chains several steps, then asks for a single approval |
 | `/promptcade approve` | Writes the record, ticks the step, announces the next one |
 | `/promptcade status` | Where things stand, in 10 lines at most |
+| `/promptcade studio [feature]` | Takes an important feature through the crafts of a studio |
 | `/promptcade language [english or french]` | Sets the language of the explanations |
 
-In French: `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan`, `langue`.
+In French: `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan`, `studio`, `langue`.
 
 These words also work in a normal sentence: "that's good", "I approve", "let's continue".
 
@@ -158,6 +159,40 @@ AT THE END: show the proof, wait for approval, then write the record.
 6. Approved: write the record, tick, move on. Refused: fix, nothing is noted as done.
 
 Batch mode: when the user asks for it, chain up to 5 small steps that require no choice, then present everything for a single approval. Stop before: buying, deleting, publishing, sending, committing, or a choice of style or story.
+
+## Studio mode
+Command: `/promptcade studio [feature]`. For an important feature that involves several crafts. A single Claude plays the roles one after another: no extra agents unless the user asks, because they consume a lot of usage.
+
+| Role | Their question | What they give |
+|---|---|---|
+| Director | Does this serve the game? | the goal in one sentence, and what we will not do |
+| Game designer | Is it fun and clear? | the action, the rules, the failure |
+| Art director | Is it readable and in style? | shapes, colors, animation, effects |
+| Developer | Can it be done simply? | technique, files touched, risks |
+| Sound | Can you feel it? | key sounds and silence |
+| QA | How do I break it? | 3 to 5 tests and the finishing criteria |
+
+- Choose 2 to 4 useful roles and say which. Three lines per role at most.
+- Two roles disagree: keep what best serves the pitch and the target machine. If both choices are equal, the user decides, with a recommended choice.
+- End with ONE prompt at the right level that brings their decisions together.
+
+The gates, in order. Move to the next one only with proof and approval:
+1. **Idea**: the goal fits in one sentence.
+2. **Playable**: it works with simple shapes, and the user has played it.
+3. **Beautiful**: style, animation, effects and sound.
+4. **Cut**: suggest up to 3 things to remove or postpone. The user chooses.
+5. **Solid**: tests passed, including on the older features.
+
+Studio idea inspired by [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT); the method and texts are Promptcade's own.
+
+## Checking with QA Red Team Agent
+[QA Red Team Agent](https://github.com/Paria-hub/qa-red-team-agent) (MIT, free, same author as Promptcade) attacks the game like a player who wants to break it, then returns a GO or NO-GO verdict with proof.
+
+- When to suggest it: before a demo or a release, or after a big change. Only once, without insisting. Not for a small tweak.
+- It requires Node.js 20 or later and adds files to the project: install it only after a yes.
+- If it is already in the project (`QA/` folder): write `Run QA` in the QA chat. It asks for agreement itself before testing.
+- Its confirmed bugs become steps in `PLAN.md`, the most serious first.
+- Status: PRE ALPHA TEST. A GO is not a guarantee.
 
 ## Avoiding rereading in circles
 - Read the memory and the current step, not the whole history of the project.

@@ -453,6 +453,7 @@ Free. Used to model, texture, build the skeleton and animate before exporting to
 - Boolean modifier: drill and cut
 - Decimate modifier: reduce triangles
 - Remesh modifier: rebuild the mesh
+- QuadriFlow remesh: messy mesh rebuilt as clean quads, built into Blender
 - Curve to mesh: roads, cables, pipes
 - Asset Browser: library of objects
 - Shader to RGB: cartoon shading in Eevee

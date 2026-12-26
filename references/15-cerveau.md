@@ -53,6 +53,8 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | la main suit un objet | inverse kinematics |
 | mettre une animation sur un autre perso | animation retargeting |
 | la cape ou les cheveux bougent | secondary motion |
+| l'habit ne suit pas le corps | automatic skinning transfer |
+| le modèle fait par IA est tout brouillon | QuadriFlow remesh |
 | corps tout mou quand il meurt | ragdoll physics asset |
 | la bouche parle | lip sync |
 | faire son propre perso | character customization |
@@ -175,6 +177,8 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Continuer un projet | 21 › Boucle de travail ; 21 › Éviter de se relire en boucle ; 16 › Travailler avec une IA | mémoire lue en premier |
 | Garder une trace | 21 › Trace Obsidian ; 21 › Modèle de PLAN.md | seulement après validation |
 | Corriger et tester | 16 › Tests et bugs ; 04 › Qualité du code | étapes pour refaire le bug |
+| Une fonction importante | 21 › Mode studio ; 16 › Trouver et cadrer l'idée ; 16 › Tests et bugs | jouable avant d'être beau |
+| Être sûr avant de sortir | 21 › Vérifier avec QA Red Team Agent ; 16 › Tests et bugs ; 16 › Version finale | une preuve pour chaque test |
 | Montrer le jeu | 16 › Page et présentation ; 14 › Image, vidéo et bande-annonce | du jeu dès les premières secondes |
 | Sortir le jeu | 16 › Version finale ; 16 › Publication ; 16 › Droits et règles | crédits, frais de la plateforme |
 

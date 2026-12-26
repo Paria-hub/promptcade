@@ -31,6 +31,7 @@ Une licence GPL/AGPL porte sur l'OUTIL. Pour les modèles exportés, lire la pag
 | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Rig + animations dans le navigateur | Code MIT, art CC0 | Le plus simple pour débuter |
 | [UniRig](https://github.com/VAST-AI-Research/UniRig) | Rig automatique par IA, même créatures | MIT | GPU NVIDIA, 8 Go de VRAM minimum annoncés |
 | [GameRig](https://github.com/Arminando/GameRig) | Rig Blender prêt pour moteur | GPL-2.0 | Basé sur Rigify |
+| [Robust Weight Transfer](https://github.com/sentfromspacevr/robust-weight-transfer) | Faire suivre un habit ou une armure par le corps, Blender | GPL-3.0 | Prendre le fichier prévu pour sa version de Blender |
 | [FreeMoCap](https://github.com/freemocap/freemocap) | Capture de mouvement par webcam | AGPL-3.0 | Actif |
 | [kimodo_motion](https://github.com/atticus-lv/kimodo_motion) | Texte vers animation dans Blender | GPL-3.0 | Le modèle NVIDIA a sa propre licence |
 | [MotionMatching](https://github.com/JLPM22/MotionMatching) | Motion matching pour Unity | MIT | Actif en 2026 |
@@ -58,6 +59,7 @@ Une licence GPL/AGPL porte sur l'OUTIL. Pour les modèles exportés, lire la pag
 | Outil | Pour | Licence | À savoir |
 |---|---|---|---|
 | [MCP for Blender](https://github.com/ahujasid/blender-mcp) | Blender | GPL-3.0 | Le plus connu. ⚠ Certaines fonctions coûtent des crédits, voir `06-moteurs.md` › Blender MCP |
+| [Blender Lab MCP](https://www.blender.org/lab/mcp-server/) | Blender 5.1 ou plus | GPL-3.0 | Officiel, gratuit : lit la scène, lance des scripts, prend des captures. En installer un seul des deux |
 | [MCP for Unity](https://github.com/CoplayDev/unity-mcp) | Unity | MIT | Communautaire |
 | [Godot AI](https://github.com/hi-godot/godot-ai) | Godot | MIT | Communautaire |
 | [Roblox Studio MCP](https://create.roblox.com/docs/studio/mcp) | Roblox | Intégré à Studio | Officiel. L'ancien dépôt GitHub est archivé |

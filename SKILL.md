@@ -1,7 +1,7 @@
 ---
 name: promptcade
 description: "Propose les bons mots-clés techniques et écrit le prompt final pour créer ou continuer un jeu vidéo (Unity, Unreal, Blender, Blender MCP, Roblox, web/three.js, Godot), dans tous les styles (réaliste, semi-réaliste, cartoon, anime, pixel, low poly) et tous les genres Steam. À utiliser quand l'utilisateur demande des mots-clés, un lexique, un prompt de jeu, d'améliorer un prompt ou un rendu, comment décrire un effet, ou créer une map, un niveau ou un monde, ou des packs et outils gratuits (3D, textures, sons, musique, effets, interface) avec leurs crédits. Aussi quand l'utilisateur demande de l'aide sur un jeu déjà en cours (bug, amélioration, ajout, reprise après une pause), et pour lancer et organiser un projet : plan, dossiers, chats séparés par sujet, étapes qui s'enchaînent, trace Obsidian après validation. Aussi pour relire une catégorie de plusieurs chats du même projet et proposer ce qu'il manque."
-argument-hint: "[project | help | category | next | batch | approve | status | language] or [light | medium | strong | very strong | max] + idea (FR: projet, aide, categorie, suite, lot, valide, bilan, langue ; faible à max fort)"
+argument-hint: "[project | help | category | next | batch | approve | status | studio | language] or [light | medium | strong | very strong | max] + idea (FR: projet, aide, categorie, suite, lot, valide, bilan, studio, langue ; faible à max fort)"
 ---
 
 # Promptcade
@@ -24,7 +24,9 @@ Les commandes et les niveaux marchent en français et en anglais, avec le même 
 | `valide` | `approve` | | | |
 | `bilan` | `status` | | | |
 | `langue` | `language` | | | |
+| `studio` | `studio` | | | |
 
+- `studio` n'est une commande que suivi d'une fonction du jeu à créer. « studio photo abandonné » est une idée de lieu.
 - Seul le début de la demande compte. Si le mot fait partie de l'idée, ce n'est ni une commande ni un niveau : « light my cave with torches » parle de lumière.
 - Quand l'utilisateur écrit en anglais, donne aussi en anglais le nom du niveau, les titres du prompt et les commandes que tu proposes.
 
@@ -98,7 +100,7 @@ L'utilisateur ne veut rien payer. Ne propose que des outils, assets, plugins et 
 
 ## Gestion de projet
 
-Si la demande commence par `projet`, `aide`, `categorie`, `suite`, `lot`, `valide` ou `bilan` (ou leur équivalent anglais), ou si l'utilisateur veut lancer, organiser ou continuer un projet, suis la section utile de 21.
+Si la demande commence par `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan` ou `studio` (ou leur équivalent anglais), ou si l'utilisateur veut lancer, organiser ou continuer un projet, suis la section utile de 21.
 
 - **Catégorie de chats** : quand l'utilisateur veut faire relire une catégorie, une section ou plusieurs chats du même projet, suis « Lire une catégorie de chats ». Lecture seule, notes d'abord, puis 3 à 5 propositions classées.
 - Une idée, un plan sur une page, UNE validation, puis tout est créé. Pas de questions au compte-gouttes.
