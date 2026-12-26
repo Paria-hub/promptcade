@@ -119,6 +119,7 @@ Some of these Unity projects are old: check the version and the pipeline before 
 | [Kenney Splat Pack](https://kenney.nl/assets/splat-pack) | Stains and splashes | All | CC0 | No |
 | [Kenney Light Masks](https://kenney.nl/assets/light-masks) | Projected light shapes | All | CC0 | No |
 | [Brackeys VFX Bundle](https://brackeysgames.itch.io/brackeys-vfx-bundle) | Textures and effects | All | CC0 | No |
+| [pixelfx](https://github.com/patch-gg/pixelfx) | 240+ pixel art effects (fire, magic, impacts, weather) as code or as a sprite sheet. Its Patch Pixel font is not under MIT: do not reuse it | Web, and all through sprites | MIT | License |
 | [Effekseer](https://github.com/effekseer/Effekseer) | Effects editor | Several engines | MIT | License |
 | [Effekseer for Unity](https://github.com/effekseer/EffekseerForUnity) | Play these effects | Unity | MIT | License |
 | [ParticleEffectForUGUI](https://github.com/mob-sakai/ParticleEffectForUGUI) | Particles in the interface | Unity | MIT | License |
