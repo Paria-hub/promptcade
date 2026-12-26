@@ -341,6 +341,8 @@ Engine prices: Unity Personal is free below $200,000 of revenue and funding over
 - InstancedMesh: identical copies
 - BatchedMesh: different objects, same material
 - PMREM environment map: environment reflections
+- Reflector: flat mirror (lake, ice) with WebGLRenderer
+- TSL reflector(): the same mirror with WebGPURenderer
 - EffectComposer: effects, WebGL only
 - TSL pass nodes (ao, bloom, dof, ssr): effects for WebGPU
 - pmndrs/postprocessing: grouped WebGL effects

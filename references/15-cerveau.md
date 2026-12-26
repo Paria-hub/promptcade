@@ -43,6 +43,8 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | ça fait plastique | roughness variation |
 | la peau fait fausse | subsurface scattering |
 | on voit la texture se répéter | texture bombing |
+| le lac fait miroir | planar reflections |
+| tout devient flou quand je vais vite | camera motion blur |
 | dessin animé | cel shading |
 | contour noir | inverted hull outline |
 | les pieds glissent | foot sliding fix |
@@ -164,6 +166,7 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Un jeu pour tout le monde | 17 › Voir ; 17 › Entendre ; 17 › Bouger | options dès le premier écran |
 | Un jeu Godot | 06 › Godot ; 06 › Équivalences Godot et Web ; 14 › Encore plus par logiciel : Godot | version de Godot |
 | Un jeu web | 06 › Web (three.js, Babylon.js, Phaser…) ; 06 › Équivalences Godot et Web ; 14 › Encore plus par logiciel : Web | téléphone, premier chargement |
+| Un jeu web réaliste | 19 › Très fort : rendre un jeu réaliste (web) ; 02 › Matériaux PBR ; 02 › Post-traitement | une technique à la fois, images par seconde |
 | Un jeu fluide | 02 › Optimisation ; 02 › Optimisation de plus | mesurer avant de corriger |
 | Un objet dans Blender | 06 › Blender ; 06 › Blender MCP ; 02 › Matériaux PBR | échelle, pivot, export |
 | Commencer un projet | 21 › Lancement d'un projet ; 16 › Trouver et cadrer l'idée ; 21 › Chats séparés | petite taille, une seule validation |

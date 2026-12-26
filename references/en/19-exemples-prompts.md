@@ -120,6 +120,33 @@ DONE WHEN: everything can be done without a mouse; no item lost or duplicated af
 AVOID: game logic inside the interface, hard-coded text.
 ```
 
+## Very strong: making a game look realistic (web)
+```
+GOAL: go from [simple shapes and flat colors] to a realistic image, without changing the gameplay.
+CONTEXT: three.js [version], [WebGLRenderer or WebGPURenderer], scene in [file]. Check the installed version and its documentation: the two renderers do not use the same effects. Do not touch [driving, rules, controls].
+STYLE: [snowy forest road, low sun], a single reference described in words.
+METHOD: one technique at a time, in order. Each one has its own switch in a settings panel, to compare with and without. After each step: same viewpoint, one screenshot, the frame rate.
+TECHNIQUE:
+Materials
+1) Procedural textures: Perlin / simplex noise at two scales, to break up the flat ground.
+2) Normal map: ground grain and [tire tracks] in relief.
+3) Roughness variation: shiny [ice], matte [snow and tires].
+4) Ambient occlusion: soft shade under trees and objects.
+Light
+5) HDRI skybox: CC0 sky, also used for reflections through PMREM.
+6) Soft shadows: soft shadows, fitted closely around the player.
+7) Planar reflections: [lake] only, with Reflector or TSL reflector(), at half resolution.
+8) Subsurface scattering: simplified version, light passing through [the snow] when backlit.
+Life and image
+9) Particle system: [snow thrown up] by the wheels depending on speed, with object pooling.
+10) Volumetric lighting: headlight beams, with a fake volumetric cone if the real one costs too much.
+11) Camera motion blur: light, depends on speed, can be turned off.
+12) Color grading: tone mapping first, then light contrast and tint.
+CONSTRAINTS: [60] frames per second on [device]. If a step drops below the target, lighten it or cut it, and say so. Low, medium and high presets. Free tools and assets only, licenses checked, added to CREDITS.md.
+DONE WHEN: the 12 switches work; the game plays as before; the frame rate target is met; a table gives the cost of each technique in milliseconds.
+AVOID: turning everything on at once, bloom or blur that is too strong, planar reflection over the whole ground.
+```
+
 ## Max: small complete game (web)
 ```
 PROMPT 1: PLAYABLE BASE

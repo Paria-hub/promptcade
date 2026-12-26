@@ -341,6 +341,8 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - InstancedMesh : copies identiques
 - BatchedMesh : objets différents, même matériau
 - PMREM environment map : reflets d'environnement
+- Reflector : miroir plat (lac, glace) avec WebGLRenderer
+- TSL reflector() : le même miroir avec WebGPURenderer
 - EffectComposer : effets, WebGL seulement
 - TSL pass nodes (ao, bloom, dof, ssr) : effets pour WebGPU
 - pmndrs/postprocessing : effets WebGL regroupés

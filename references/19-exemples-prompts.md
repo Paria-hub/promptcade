@@ -120,6 +120,33 @@ FINI QUAND : tout est faisable sans souris ; aucun objet perdu ou doublé après
 À ÉVITER : logique du jeu dans l'interface, texte en dur.
 ```
 
+## Très fort : rendre un jeu réaliste (web)
+```
+OBJECTIF : passer de [formes simples et couleurs plates] à une image réaliste, sans changer le gameplay.
+CONTEXTE : three.js [version], rendu [WebGLRenderer ou WebGPURenderer], scène dans [fichier]. Vérifie la version installée et sa documentation : les effets ne sont pas les mêmes pour les deux rendus. Ne touche pas à [conduite, règles, commandes].
+STYLE : [route enneigée en forêt, soleil bas], une seule référence décrite avec des mots.
+MÉTHODE : une technique à la fois, dans l'ordre. Chacune a son interrupteur dans un panneau de réglages, pour comparer avec et sans. Après chaque étape : même point de vue, une capture, les images par seconde.
+TECHNIQUE :
+Matières
+1) Procedural textures : Perlin / simplex noise à deux échelles, pour casser l'aplat du sol.
+2) Normal map : grain du sol et [traces de pneus] en relief.
+3) Roughness variation : [glace] brillante, [neige et pneus] mats.
+4) Ambient occlusion : ombre douce sous les arbres et les objets.
+Lumière
+5) HDRI skybox : ciel CC0, utilisé aussi pour les reflets avec PMREM.
+6) Soft shadows : ombres douces, bien calées autour du joueur.
+7) Planar reflections : [lac] seulement, avec Reflector ou TSL reflector(), en demi-résolution.
+8) Subsurface scattering : version simplifiée, lumière qui traverse [la neige] à contre-jour.
+Vie et image
+9) Particle system : [neige projetée] par les roues selon la vitesse, en object pooling.
+10) Volumetric lighting : faisceau des phares, avec un fake volumetric cone si le vrai coûte trop cher.
+11) Camera motion blur : léger, selon la vitesse, désactivable.
+12) Color grading : tone mapping d'abord, puis contraste et teinte légers.
+CONTRAINTES : [60] images par seconde sur [appareil]. Si une étape fait passer sous la cible, allège-la ou coupe-la, et dis-le. Préréglages bas, moyen, haut. Uniquement des outils et assets gratuits, licence vérifiée, ajoutés à CREDITS.md.
+FINI QUAND : les 12 interrupteurs marchent ; le jeu se joue comme avant ; la cible d'images par seconde est tenue ; un tableau donne le coût de chaque technique en millisecondes.
+À ÉVITER : tout activer d'un coup, bloom ou flou trop forts, reflet plan sur tout le sol.
+```
+
 ## Max fort : petit jeu complet (web)
 ```
 PROMPT 1 : BASE JOUABLE

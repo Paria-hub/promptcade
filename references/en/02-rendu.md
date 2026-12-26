@@ -188,6 +188,7 @@ Valid in every engine. Engine-specific names are in `06-moteurs.md`.
 - depth of field: blurred background
 - bokeh shape: shape of the blurred lights
 - motion blur per object: blur on fast objects
+- camera motion blur: the whole image blurs with the speed of the camera
 - lens flare: lens reflections
 - lens dirt: dust visible in the halos
 - sharpening pass: final sharpness

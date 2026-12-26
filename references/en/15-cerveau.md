@@ -43,6 +43,8 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | it looks like plastic | roughness variation |
 | the skin looks fake | subsurface scattering |
 | you can see the texture repeating | texture bombing |
+| the lake acts as a mirror | planar reflections |
+| everything blurs when I go fast | camera motion blur |
 | cartoon look | cel shading |
 | black outline | inverted hull outline |
 | the feet slide | foot sliding fix |
@@ -164,6 +166,7 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | A game for everyone | 17 › Seeing; 17 › Hearing; 17 › Moving | options from the first screen |
 | A Godot game | 06 › Godot; 06 › Godot and Web equivalents; 14 › Even more by software: Godot | Godot version |
 | A web game | 06 › Web (three.js, Babylon.js, Phaser…); 06 › Godot and Web equivalents; 14 › Even more by software: Web | phone, first load |
+| A realistic web game | 19 › Very strong: making a game look realistic (web); 02 › PBR materials; 02 › Post-processing | one technique at a time, frame rate |
 | A smooth game | 02 › Optimization; 02 › More optimization | measure before fixing |
 | An object in Blender | 06 › Blender; 06 › Blender MCP; 02 › PBR materials | scale, pivot, export |
 | Starting a project | 21 › Launching a project; 16 › Finding and framing the idea; 21 › Separate chats | small size, a single approval |
