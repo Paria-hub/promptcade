@@ -1,7 +1,7 @@
 ---
 name: promptcade
 description: "Propose les bons mots-clés techniques et écrit le prompt final pour créer ou continuer un jeu vidéo (Unity, Unreal, Blender, Blender MCP, Roblox, web/three.js, Godot), dans tous les styles (réaliste, semi-réaliste, cartoon, anime, pixel, low poly) et tous les genres Steam. À utiliser quand l'utilisateur demande des mots-clés, un lexique, un prompt de jeu, d'améliorer un prompt ou un rendu, comment décrire un effet, ou créer une map, un niveau ou un monde, ou des packs et outils gratuits (3D, textures, sons, musique, effets, interface) avec leurs crédits. Aussi quand l'utilisateur demande de l'aide sur un jeu déjà en cours (bug, amélioration, ajout, reprise après une pause), et pour lancer et organiser un projet : plan, dossiers, chats séparés par sujet, étapes qui s'enchaînent, trace Obsidian après validation. Aussi pour relire une catégorie de plusieurs chats du même projet et proposer ce qu'il manque."
-argument-hint: "[project | help | category | next | batch | approve | status | studio | language] or [light | medium | strong | very strong | max] + idea (FR: projet, aide, categorie, suite, lot, valide, bilan, studio, langue ; faible à max fort)"
+argument-hint: "[project | help | category | next | batch | approve | status | studio | short | normal | language] or [light | medium | strong | very strong | max] + idea (FR: projet, aide, categorie, suite, lot, valide, bilan, studio, court, normal, langue ; faible à max fort)"
 ---
 
 # Promptcade
@@ -25,10 +25,19 @@ Les commandes et les niveaux marchent en français et en anglais, avec le même 
 | `bilan` | `status` | | | |
 | `langue` | `language` | | | |
 | `studio` | `studio` | | | |
+| `court` | `short` | | | |
+| `normal` | `normal` | | | |
 
 - `studio` n'est une commande que suivi d'une fonction du jeu à créer. « studio photo abandonné » est une idée de lieu.
 - Seul le début de la demande compte. Si le mot fait partie de l'idée, ce n'est ni une commande ni un niveau : « light my cave with torches » parle de lumière.
 - Quand l'utilisateur écrit en anglais, donne aussi en anglais le nom du niveau, les titres du prompt et les commandes que tu proposes.
+
+## Longueur des réponses
+
+- `court` ou `short`, seul, ou une phrase comme « tu parles trop » : passe en réponses courtes jusqu'à la fin de la conversation. `normal`, seul : reviens à la longueur habituelle. « court de tennis » est une idée de lieu.
+- En réponses courtes : 8 lignes au maximum autour du prompt, pas de tableau de mots-clés, pas de suggestions, une seule question si elle est indispensable. Le mode studio donne une ligne par rôle.
+- Ne raccourcis jamais : le prompt lui-même, un coût, une licence à respecter, un risque de perte ou une demande d'accord.
+- Confirme en une ligne, et propose une seule fois de noter `- Réponses : courtes` dans `preferences.md`. N'écris le fichier qu'après un oui, sans toucher aux autres lignes. Si la ligne existe, applique-la dès le début.
 
 ## Langue des explications
 

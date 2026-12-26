@@ -107,9 +107,10 @@ Ton fichier `preferences.md` reste en place.
 | `/promptcade valide` | Enregistre l'étape validée |
 | `/promptcade bilan` | Résume où en est le projet |
 | `/promptcade studio [fonction]` | Fait passer une fonction importante par le design, l'art, le code, le son et la QA, une porte à la fois |
+| `/promptcade court` | Il parle trop ? Réponses plus courtes ; `normal` pour revenir |
 | `/promptcade langue [français ou anglais]` | Choisit la langue des explications |
 
-Les noms anglais marchent aussi : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `studio`, `language`.
+Les noms anglais marchent aussi : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `studio`, `short`, `normal`, `language`.
 
 La création et la lecture de plusieurs chats demandent l'application Claude. Ailleurs, Promptcade donne la liste et les messages à coller.
 
@@ -154,6 +155,7 @@ Exemple de `preferences.md` :
 
 ```
 - Langue : français
+- Réponses : courtes
 - Pays de vente : France
 - Logiciels utilisés : Unity, Blender
 - Outils déjà payés : aucun
