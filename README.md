@@ -14,7 +14,7 @@
 
 **Status**: PRE ALPHA TEST · **Dependencies**: none · **License**: MIT
 
-**Explained in French or English, you choose.** The keywords are always in English. Promptcade answers in the language you write in, or in the one you set with `/promptcade language english` or `/promptcade language french`. The lexicon files themselves are written in French, and Promptcade translates what it quotes. The prompt templates are starting points and still need field testing. Feedback is welcome.
+**Explained in French or English, you choose.** The keywords are always in English. Promptcade answers in the language you write in, or in the one you set with `/promptcade language english` or `/promptcade language french`. The whole lexicon exists in both languages: [`references/en`](references/en) in English, [`references`](references) in French. The prompt templates are starting points and still need field testing. Feedback is welcome.
 
 ## Example
 
@@ -56,7 +56,7 @@ Check the package versions before coding. Run the scene, look at a screenshot of
 DONE WHEN: one attack hits only once; freeze, shake, sparks and sound happen together; no fast swing passes through the enemy; no error in the console.
 ```
 
-This example comes from a [template in the lexicon](references/19-exemples-prompts.md). It has not been field tested yet. In your project, Promptcade fills in the brackets with what it finds, and your result will differ.
+This example comes from a [template in the lexicon](references/en/19-exemples-prompts.md). It has not been field tested yet. In your project, Promptcade fills in the brackets with what it finds, and your result will differ.
 
 ## Install
 
