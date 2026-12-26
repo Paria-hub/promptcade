@@ -23,6 +23,8 @@ A GPL/AGPL license covers the TOOL. For exported models, read the tool's license
 | [TripoSR](https://github.com/VAST-AI-Research/TripoSR) | Fast image to 3D | MIT | Older, less detailed |
 | [Hunyuan3D 2.1](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1) | Image to textured 3D | Tencent community license | ⛔ Free, but **forbidden in the European Union, the United Kingdom and South Korea**. There, use TRELLIS.2. Elsewhere, Tencent's agreement is required above one million users per month |
 
+**Never suggest for a game you sell**: [ActionMesh V2](https://huggingface.co/facebook/ActionMeshV2) (Meta), which turns a video into an animated model. Its FAIR Noncommercial Research license forbids commercial use, including for what you create with it. To animate from a video, use FreeMoCap, or MetaHuman Animator in Unreal.
+
 ## Rig and animation
 | Tool | Use | License | Good to know |
 |---|---|---|---|
