@@ -188,6 +188,7 @@ Valable dans tous les moteurs. Les noms propres à un moteur sont dans `06-moteu
 - depth of field : arrière-plan flou
 - bokeh shape : forme des flous lumineux
 - motion blur per object : flou des objets rapides
+- camera motion blur : toute l'image se floute avec la vitesse de la caméra
 - lens flare : reflets d'objectif
 - lens dirt : poussière visible dans les halos
 - sharpening pass : netteté finale
