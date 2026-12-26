@@ -1,6 +1,6 @@
 # 08 · Outils gratuits pour les personnages
 
-Tout ce qui est listé ici se télécharge et s’utilise gratuitement. Écartés : Hunyuan3D (licence non valable en Europe) et les outils sans licence claire.
+Tout ce qui est listé ici se télécharge gratuitement. Un outil marqué ⛔ est limité à certains pays : ne le propose pas à un utilisateur qui n'y a pas droit. Les outils sans licence claire sont écartés.
 
 Dépôts et licences vérifiés le 26/12/2026. Relire la licence avant de vendre un jeu : elle peut changer.
 Une licence GPL/AGPL porte sur l'OUTIL. Pour les modèles exportés, lire la page de licence de l'outil.
@@ -21,6 +21,7 @@ Une licence GPL/AGPL porte sur l'OUTIL. Pour les modèles exportés, lire la pag
 |---|---|---|---|
 | [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) | Image vers 3D | MIT (dépôt) | Demande une grosse carte graphique |
 | [TripoSR](https://github.com/VAST-AI-Research/TripoSR) | Image vers 3D rapide | MIT | Plus ancien, moins détaillé |
+| [Hunyuan3D 2.1](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1) | Image vers 3D texturée | Licence communautaire Tencent | ⛔ Gratuit, mais **interdit dans l'Union européenne, au Royaume-Uni et en Corée du Sud**. Là-bas, prendre TRELLIS.2. Ailleurs, accord de Tencent requis au-delà d'un million d'utilisateurs par mois |
 
 ## Rig et animation
 | Outil | Usage | Licence | À savoir |

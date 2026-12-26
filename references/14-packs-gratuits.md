@@ -15,6 +15,13 @@ Sur itch.io, prendre la version gratuite : certains packs ont aussi une version 
 | [Kenney Prototype Textures](https://kenney.nl/assets/prototype-textures) | Grilles pour maquettes | CC0 | Non |
 | [Laigter](https://github.com/azagaya/laigter) | Relief pour sprites 2D | GPL-3.0 (outil) | Non |
 
+## Recréer un vrai lieu en 3D
+| Outil | Usage | Licence | À savoir |
+|---|---|---|---|
+| [MapAnything](https://github.com/facebookresearch/map-anything) | Photos d'un lieu vers une scène 3D à l'échelle, export GLB | Code Apache 2.0 | ⚠ Deux modèles : prendre `facebook/map-anything-apache` (option `--apache`). Le modèle par défaut est CC BY-NC, donc interdit dans un jeu vendu |
+
+Tourne en local avec Python, une bonne carte graphique est conseillée. Le résultat est une base brute : à nettoyer et alléger dans Blender. Photographier soi-même le lieu, ou avoir le droit d'utiliser les images.
+
 ## Décors et objets 3D
 | Ressource | Contenu | Licence | Crédit |
 |---|---|---|---|
@@ -256,6 +263,8 @@ Certains de ces projets Unity sont anciens : vérifier la version et le pipeline
 | [Selene](https://github.com/Kampfkarren/selene) | Repérer les erreurs de code | MPL 2.0 | Licence |
 
 ## Encore plus par logiciel : Blender et Blender MCP
+Poly Haven : les matières, ciels et objets sont gratuits. Son add-on Blender officiel est en revanche destiné à la vente. Passer par le site ou par Blender MCP, gratuits.
+
 | Outil | Usage | Licence | À savoir |
 |---|---|---|---|
 | [Material Combiner](https://github.com/Grim-es/material-combiner-addon) | Réunir les matériaux en un atlas | GPL-3.0 (outil) | Utile pour Roblox et mobile |

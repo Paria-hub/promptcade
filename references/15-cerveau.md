@@ -136,6 +136,7 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Une belle image | 02 › Lumière ; 02 › Post-traitement ; 01 › Direction artistique et composition | une seule référence visuelle |
 | Un style unique | 01 › Styles précis à demander ; 01 › Techniques de peinture et de dessin ; 01 › Cohérence du style | interface dans le même style |
 | Une map solo | 09 › Plan de départ ; 09 › Guider le joueur ; 09 › Habillage et vie | maquette testée à pied |
+| Recréer un vrai lieu | 14 › Recréer un vrai lieu en 3D ; 09 › Relief et géographie ; 06 › Blender | bon modèle, nettoyage, droits des photos |
 | Une ville vivante | 09 › Routes et villes ; 04 › IA des ennemis et PNJ ; 02 › Optimisation | trafic, sons, fenêtres variées |
 | Un donjon ou un intérieur | 09 › Intérieurs et donjons ; 09 › Dangers et objets de map ; 02 › Lumière avancée | clé toujours atteignable |
 | Une map multijoueur | 09 › Maps multijoueur ; 04 › Multijoueur ; 09 › Contrôle qualité de map | apparition protégée |
