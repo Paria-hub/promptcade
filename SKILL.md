@@ -35,7 +35,10 @@ Les mots-clés restent toujours en anglais. Leurs explications existent en fran�
 - Ordre de priorité : la langue demandée dans le message, puis la ligne `Langue` de `preferences.md`, puis la langue dans laquelle l'utilisateur écrit.
 - `langue français` ou `language english` : réponds dans cette langue, et propose de noter la ligne `- Langue : …` dans `preferences.md` pour les prochaines fois. N'écris le fichier qu'après un oui, sans toucher aux autres lignes. `langue` ou `language` seul : demande français ou anglais.
 - `langue` et `language` ne sont une commande que seuls ou suivis d'un nom de langue. « language learning game » est une idée de jeu.
-- Le lexique est écrit en français. En anglais, traduis chaque explication que tu cites : ne laisse aucune phrase française dans la réponse, y compris dans les tableaux et le prompt.
+- Le lexique existe en deux versions : `references/` en français, `references/en/` en anglais. Mêmes noms de fichiers, mêmes sections dans le même ordre, mêmes mots-clés.
+- En anglais, lis `references/en/` à la place de `references/`, pour tous les fichiers cités dans cette page. Exemple : `references/en/04-gameplay.md`. Ne lis jamais les deux versions. Les titres de section cités ici en français sont traduits là-bas : `Équivalences par logiciel` devient `Equivalents by software`. Liste les titres `## ` si tu hésites.
+- Pour une autre langue, lis la version anglaise et traduis ce que tu cites.
+- Ne mélange pas les langues dans une réponse, y compris dans les tableaux et le prompt.
 
 ## Préférences personnelles
 

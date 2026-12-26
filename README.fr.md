@@ -14,7 +14,7 @@
 
 **Statut** : PRE ALPHA TEST · **Dépendances** : aucune · **Licence** : MIT
 
-**Expliqué en français ou en anglais, au choix.** Les mots-clés sont toujours en anglais. Promptcade répond dans la langue où tu écris, ou dans celle que tu choisis avec `/promptcade langue français` ou `/promptcade langue anglais`. Les fichiers du lexique sont écrits en français, et Promptcade traduit ce qu'il cite.
+**Expliqué en français ou en anglais, au choix.** Les mots-clés sont toujours en anglais. Promptcade répond dans la langue où tu écris, ou dans celle que tu choisis avec `/promptcade langue français` ou `/promptcade langue anglais`. Tout le lexique existe dans les deux langues : [`references`](references) en français, [`references/en`](references/en) en anglais.
 
 Les modèles de prompts sont des points de départ, pas encore éprouvés. Les retours sont bienvenus.
 

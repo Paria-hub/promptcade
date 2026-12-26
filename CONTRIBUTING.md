@@ -18,7 +18,8 @@ The templates have not been field tested yet. Run one in a real project, then op
 
 ## Rules
 
-- **Keywords**: one line, `- term in English : short explanation in French`. The term must exist in official documentation or common professional use. Check that it is not already listed.
+- **Two languages**: `references/` (French) and `references/en/` (English) have the same files, sections and keywords in the same order. Change both together.
+- **Keywords**: one line in each version, `- term in English : short explanation in French` and `- term in English: short explanation in English`. The term must exist in official documentation or common professional use. Check that it is not already listed.
 - **Tools and packs**: free, with a license that allows a game to be sold. Give the link to the license page. No NC license.
 - **Templates**: never say that one works unless somebody has tested it.
 - **Commands**: a new command needs a French and an English name, in `SKILL.md`, `references/21-gestion-projet.md` and both READMEs.
