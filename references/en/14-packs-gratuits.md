@@ -137,6 +137,8 @@ Some of these Unity projects are old: check the version and the pipeline before 
 | [Bamboo swishes](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) | Weapon whooshes | CC0 shown on the page | No |
 | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | Assorted sound effects | CC0 | No |
 | [Freesound](https://freesound.org/help/faq/) | Huge sound bank | CC0, CC BY or CC BY-NC | Depends on the sound; refuse NC |
+| [Openverse](https://openverse.org/) | Search engine for open sounds and images | CC0, CC BY, CC BY-NC and others | Depends on the sound; filter on commercial use, refuse NC |
+| [Earshot](https://github.com/Leonxlnx/earshot) | Sound effects made from a sentence, locally, connected to Claude through MCP | MIT, created sounds free to use | No for the sounds, License for the code |
 | [ZzFX](https://github.com/KilledByAPixel/ZzFX) | Small generated sounds, web | MIT | License |
 | [Audacity](https://github.com/audacity/audacity) | Record and cut | GPL (tool) | No |
 | [Steam Audio](https://github.com/ValveSoftware/steam-audio) | Realistic 3D sound, Unity and Unreal | Apache 2.0 | License |

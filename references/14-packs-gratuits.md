@@ -137,6 +137,8 @@ Certains de ces projets Unity sont anciens : vérifier la version et le pipeline
 | [Sifflements de bambou](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) | Souffles d'arme | CC0 affiché sur la page | Non |
 | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | Bruitages variés | CC0 | Non |
 | [Freesound](https://freesound.org/help/faq/) | Immense banque de sons | CC0, CC BY ou CC BY-NC | Selon le son ; refuser NC |
+| [Openverse](https://openverse.org/) | Moteur de recherche de sons et d'images libres | CC0, CC BY, CC BY-NC et autres | Selon le son ; filtrer sur l'usage commercial, refuser NC |
+| [Earshot](https://github.com/Leonxlnx/earshot) | Bruitages créés depuis une phrase, en local, relié à Claude par MCP | MIT, sons créés libres d'usage | Non pour les sons, Licence pour le code |
 | [ZzFX](https://github.com/KilledByAPixel/ZzFX) | Petits sons générés, web | MIT | Licence |
 | [Audacity](https://github.com/audacity/audacity) | Enregistrer et couper | GPL (outil) | Non |
 | [Steam Audio](https://github.com/ValveSoftware/steam-audio) | Son 3D réaliste, Unity et Unreal | Apache 2.0 | Licence |
