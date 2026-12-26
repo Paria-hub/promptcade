@@ -453,6 +453,7 @@ Gratuit. Sert à modeler, texturer, faire le squelette et animer avant d'exporte
 - Boolean modifier : percer et couper
 - Decimate modifier : réduire les triangles
 - Remesh modifier : refaire le maillage
+- QuadriFlow remesh : maillage brouillon refait en quads propres, intégré à Blender
 - Curve to mesh : routes, câbles, tuyaux
 - Asset Browser : bibliothèque d'objets
 - Shader to RGB : ombrage cartoon en Eevee

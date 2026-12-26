@@ -31,6 +31,7 @@ A GPL/AGPL license covers the TOOL. For exported models, read the tool's license
 | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Rig + animations in the browser | MIT code, CC0 art | The simplest way to start |
 | [UniRig](https://github.com/VAST-AI-Research/UniRig) | Automatic AI rig, even for creatures | MIT | NVIDIA GPU, at least 8 GB of VRAM announced |
 | [GameRig](https://github.com/Arminando/GameRig) | Engine-ready Blender rig | GPL-2.0 | Based on Rigify |
+| [Robust Weight Transfer](https://github.com/sentfromspacevr/robust-weight-transfer) | Make clothes or armor follow the body, Blender | GPL-3.0 | Take the file made for your Blender version |
 | [FreeMoCap](https://github.com/freemocap/freemocap) | Motion capture by webcam | AGPL-3.0 | Active |
 | [kimodo_motion](https://github.com/atticus-lv/kimodo_motion) | Text to animation in Blender | GPL-3.0 | The NVIDIA model has its own license |
 | [MotionMatching](https://github.com/JLPM22/MotionMatching) | Motion matching for Unity | MIT | Active in 2026 |
@@ -58,6 +59,7 @@ A GPL/AGPL license covers the TOOL. For exported models, read the tool's license
 | Tool | For | License | Good to know |
 |---|---|---|---|
 | [MCP for Blender](https://github.com/ahujasid/blender-mcp) | Blender | GPL-3.0 | The best known. ⚠ Some features cost credits, see `06-moteurs.md` › Blender MCP |
+| [Blender Lab MCP](https://www.blender.org/lab/mcp-server/) | Blender 5.1 or later | GPL-3.0 | Official, free: reads the scene, runs scripts, takes screenshots. Install only one of the two |
 | [MCP for Unity](https://github.com/CoplayDev/unity-mcp) | Unity | MIT | Community-made |
 | [Godot AI](https://github.com/hi-godot/godot-ai) | Godot | MIT | Community-made |
 | [Roblox Studio MCP](https://create.roblox.com/docs/studio/mcp) | Roblox | Built into Studio | Official. The old GitHub repository is archived |

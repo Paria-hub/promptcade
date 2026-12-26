@@ -12,9 +12,10 @@ But : une idée, une validation, puis les étapes s'enchaînent. Peu de messages
 | `/promptcade lot` | Enchaîne plusieurs étapes, puis une seule validation |
 | `/promptcade valide` | Écrit la trace, coche l'étape, annonce la suivante |
 | `/promptcade bilan` | Où on en est, en 10 lignes maximum |
+| `/promptcade studio [fonction]` | Fait passer une fonction importante par les métiers d'un studio |
 | `/promptcade langue [français ou anglais]` | Choisit la langue des explications |
 
-En anglais : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `language`.
+En anglais : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `studio`, `language`.
 
 Ces mots marchent aussi dans une phrase normale : « c'est bon », « je valide », « on continue ».
 
@@ -158,6 +159,40 @@ FINI QUAND : [critères vérifiables]
 6. Validé : écrire la trace, cocher, passer à la suite. Refusé : corriger, rien n'est noté comme fait.
 
 Mode lot : quand l'utilisateur le demande, enchaîner jusqu'à 5 petites étapes qui ne demandent aucun choix, puis présenter le tout pour une seule validation. S'arrêter avant : achat, suppression, publication, envoi, commit, choix de style ou d'histoire.
+
+## Mode studio
+Commande : `/promptcade studio [fonction]`. Pour une fonction importante qui touche plusieurs métiers. Un seul Claude joue les rôles l'un après l'autre : pas d'agents en plus, sauf si l'utilisateur le demande, car ils consomment beaucoup d'usage.
+
+| Rôle | Sa question | Ce qu'il donne |
+|---|---|---|
+| Réalisateur | Est-ce que ça sert le jeu ? | le but en une phrase, et ce qu'on ne fera pas |
+| Game designer | Est-ce amusant et clair ? | l'action, les règles, l'échec |
+| Directeur artistique | Est-ce lisible et dans le style ? | formes, couleurs, animation, effets |
+| Développeur | Est-ce faisable simplement ? | technique, fichiers touchés, risques |
+| Son | Est-ce qu'on le ressent ? | sons clés et silence |
+| QA | Comment le casser ? | 3 à 5 tests et les critères de fin |
+
+- Choisir 2 à 4 rôles utiles et le dire. Trois lignes par rôle au maximum.
+- Deux rôles en désaccord : garder ce qui sert le mieux le pitch et la machine visée. Si les deux choix se valent, c'est l'utilisateur qui tranche, avec un choix conseillé.
+- Finir par UN prompt au bon niveau, qui réunit leurs décisions.
+
+Les portes, dans l'ordre. On ne passe à la suivante qu'avec une preuve et la validation :
+1. **Idée** : le but tient en une phrase.
+2. **Jouable** : ça marche avec des formes simples, et l'utilisateur y a joué.
+3. **Beau** : style, animation, effets et son.
+4. **Coupe** : proposer jusqu'à 3 choses à retirer ou à reporter. L'utilisateur choisit.
+5. **Solide** : tests passés, y compris sur les anciennes fonctions.
+
+Idée du studio inspirée de [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT) ; méthode et textes propres à Promptcade.
+
+## Vérifier avec QA Red Team Agent
+[QA Red Team Agent](https://github.com/Paria-hub/qa-red-team-agent) (MIT, gratuit, même auteur que Promptcade) attaque le jeu comme un joueur qui veut le casser, puis rend un verdict GO ou NO-GO avec des preuves.
+
+- Quand le proposer : avant une démo ou une sortie, ou après un gros changement. Une seule fois, sans insister. Pas pour une petite retouche.
+- Il demande Node.js 20 ou plus et ajoute des fichiers au projet : ne l'installer qu'après un oui.
+- S'il est déjà dans le projet (dossier `QA/`) : écrire `Lance la QA` dans le chat QA. Il demande lui-même l'accord avant de tester.
+- Ses bugs confirmés deviennent des étapes dans `PLAN.md`, les plus graves d'abord.
+- Statut : PRE ALPHA TEST. Un GO n'est pas une garantie.
 
 ## Éviter de se relire en boucle
 - Lire la mémoire et l'étape en cours, pas toute l'histoire du projet.

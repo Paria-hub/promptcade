@@ -53,6 +53,8 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | the hand follows an object | inverse kinematics |
 | put an animation on another character | animation retargeting |
 | the cape or hair moves | secondary motion |
+| the clothes do not follow the body | automatic skinning transfer |
+| the AI-made model is a mess | QuadriFlow remesh |
 | limp body when they die | ragdoll physics asset |
 | the mouth talks | lip sync |
 | make your own character | character customization |
@@ -175,6 +177,8 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | Continuing a project | 21 › Work loop; 21 › Avoiding rereading in circles; 16 › Working with an AI | memory read first |
 | Keeping a record | 21 › Obsidian record; 21 › PLAN.md template | only after approval |
 | Fixing and testing | 16 › Tests and bugs; 04 › Code quality | steps to trigger the bug again |
+| An important feature | 21 › Studio mode; 16 › Finding and framing the idea; 16 › Tests and bugs | playable before beautiful |
+| Being sure before release | 21 › Checking with QA Red Team Agent; 16 › Tests and bugs; 16 › Final version | proof for every test |
 | Showing the game | 16 › Page and presentation; 14 › Image, video and trailer | gameplay from the first seconds |
 | Releasing the game | 16 › Final version; 16 › Publishing; 16 › Rights and rules | credits, platform fees |
 

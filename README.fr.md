@@ -106,9 +106,10 @@ Ton fichier `preferences.md` reste en place.
 | `/promptcade lot` | Enchaîne plusieurs petites étapes |
 | `/promptcade valide` | Enregistre l'étape validée |
 | `/promptcade bilan` | Résume où en est le projet |
+| `/promptcade studio [fonction]` | Fait passer une fonction importante par le design, l'art, le code, le son et la QA, une porte à la fois |
 | `/promptcade langue [français ou anglais]` | Choisit la langue des explications |
 
-Les noms anglais marchent aussi : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `language`.
+Les noms anglais marchent aussi : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `studio`, `language`.
 
 La création et la lecture de plusieurs chats demandent l'application Claude. Ailleurs, Promptcade donne la liste et les messages à coller.
 
@@ -132,6 +133,10 @@ Sans précision, Promptcade prend le niveau le plus bas qui suffit, pour économ
 - **Des tableaux d'équivalences** entre logiciels
 - **Plus de 250 outils et packs gratuits**, avec leur licence
 - **Une mémoire par projet** et des modèles de prompts
+
+## Va bien avec
+
+[QA Red Team Agent](https://github.com/Paria-hub/qa-red-team-agent), du même auteur : Promptcade aide à créer, QA Red Team Agent essaie de casser le résultat avant tes joueurs.
 
 ## Outils et packs cités
 
