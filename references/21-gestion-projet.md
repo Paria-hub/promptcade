@@ -12,8 +12,9 @@ But : une idée, une validation, puis les étapes s'enchaînent. Peu de messages
 | `/promptcade lot` | Enchaîne plusieurs étapes, puis une seule validation |
 | `/promptcade valide` | Écrit la trace, coche l'étape, annonce la suivante |
 | `/promptcade bilan` | Où on en est, en 10 lignes maximum |
+| `/promptcade langue [français ou anglais]` | Choisit la langue des explications |
 
-En anglais : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`.
+En anglais : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `language`.
 
 Ces mots marchent aussi dans une phrase normale : « c'est bon », « je valide », « on continue ».
 
