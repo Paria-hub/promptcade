@@ -26,6 +26,32 @@ These words also work in a normal sentence: "that's good", "I approve", "let's c
 3. **Create after the yes**: only what is in the approved plan.
 4. **First playable step**: always a small prototype, never the set.
 
+**Keep the user's own words**: at the top of the plan, copy the idea exactly as it was written, without correcting or embellishing it. If a choice moves away from it, say so. When in doubt later, that text is what counts.
+
+## Testing the idea in the browser
+For a new or uncertain idea, suggest a web prototype before opening the engine. It is quick, free and can be thrown away.
+- A single page that opens with a double-click, simple shapes, no pack.
+- Only the main action, one goal and one way to fail. No menu, no story.
+- The user plays it, then chooses: keep, change or drop.
+- Kept: note the settings that feel right, then rebuild it properly in the engine. Do not convert the prototype's code.
+
+Avoid it if the game already exists in its engine, or if the idea depends on rendering, networking or engine-specific physics: test directly in the engine instead, in a separate scene.
+
+## Tuning panel
+For anything tuned by feel (speed, strength, hit stop, camera, light), ask for a small panel visible during tests: one slider per value, a reset button and a button that copies the values.
+- The user tunes alone, without one message per try. It saves a lot of tokens.
+- The chosen values go into the project memory, after approval.
+- The panel never appears in the players' version.
+
+| Software | How |
+|---|---|
+| Unity | ScriptableObject with `[Range]`, editable while playing |
+| Unreal | Data Asset, or a UMG test widget |
+| Roblox | Attributes changed in Studio during the test |
+| Godot | `@export_range` variables |
+| Web | Tweakpane |
+| Blender | custom properties or Geometry Nodes inputs |
+
 For a project that already exists: look at how it is organized, keep it, suggest only what is missing. Never move, rename or rewrite what exists without asking.
 
 ## Joining a project midway
@@ -155,7 +181,12 @@ AT THE END: show the proof, wait for approval, then write the record.
 1. Take the first unfinished step in `PLAN.md`.
 2. Write the prompt at the lowest level that does the job, then do it.
 3. Really check: run, test, screenshot. Fix.
-4. Show the result in 5 lines: done, proof, limit, next step.
+4. Show the delivery card, one line per point:
+   - **Works**: what was checked, and how
+   - **Broken or missing**: what is left, without hiding it
+   - **Guessed**: choices made without asking
+   - **Not tested**: what only the user can judge by playing
+   - **Next**: the next step
 5. Wait for approval.
 6. Approved: write the record, tick, move on. Refused: fix, nothing is noted as done.
 
@@ -184,7 +215,7 @@ The gates, in order. Move to the next one only with proof and approval:
 4. **Cut**: suggest up to 3 things to remove or postpone. The user chooses.
 5. **Solid**: tests passed, including on the older features.
 
-Studio idea inspired by [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT); the method and texts are Promptcade's own.
+Studio, browser prototype, tuning panel and delivery card inspired by [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT); the method and texts are Promptcade's own.
 
 ## Checking with QA Red Team Agent
 [QA Red Team Agent](https://github.com/Paria-hub/qa-red-team-agent) (MIT, free, same author as Promptcade) attacks the game like a player who wants to break it, then returns a GO or NO-GO verdict with proof.

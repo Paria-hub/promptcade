@@ -26,6 +26,32 @@ Ces mots marchent aussi dans une phrase normale : « c'est bon », « je valide 
 3. **Créer après le oui** : seulement ce qui est dans le plan validé.
 4. **Première étape jouable** : toujours un petit prototype, jamais le décor.
 
+**Garder les mots de l'utilisateur** : en haut du plan, recopier son idée telle qu'il l'a écrite, sans la corriger ni l'embellir. Si un choix s'en éloigne, le dire. En cas de doute plus tard, c'est ce texte qui compte.
+
+## Tester l'idée dans le navigateur
+Pour une idée nouvelle ou incertaine, proposer un prototype web avant d'ouvrir le moteur. C'est rapide, gratuit et on peut le jeter.
+- Une seule page qui s'ouvre d'un double-clic, formes simples, aucun pack.
+- Seulement l'action principale, un but et un échec. Pas de menu ni d'histoire.
+- L'utilisateur y joue, puis choisit : garder, changer ou abandonner.
+- Gardé : noter les réglages qui plaisent, puis refaire proprement dans le moteur. Ne pas convertir le code du prototype.
+
+À éviter si le jeu existe déjà dans son moteur, ou si l'idée dépend du rendu, du réseau ou d'une physique propre au moteur : tester alors directement dedans, dans une scène à part.
+
+## Panneau de réglages
+Pour tout ce qui se règle au ressenti (vitesse, force, gel d'impact, caméra, lumière), demander un petit panneau visible en test : un curseur par valeur, un bouton pour revenir au départ, un autre pour copier les valeurs.
+- L'utilisateur règle lui-même, sans un message par essai. C'est une vraie économie de tokens.
+- Les valeurs choisies vont dans la mémoire du projet, après validation.
+- Le panneau n'apparaît jamais dans la version des joueurs.
+
+| Logiciel | Comment |
+|---|---|
+| Unity | ScriptableObject avec `[Range]`, modifiable pendant le jeu |
+| Unreal | Data Asset, ou widget de test en UMG |
+| Roblox | Attributes modifiés dans Studio pendant le test |
+| Godot | variables `@export_range` |
+| Web | Tweakpane |
+| Blender | propriétés personnalisées ou entrées de Geometry Nodes |
+
 Pour un projet qui existe déjà : regarder son organisation, la garder, proposer seulement ce qui manque. Ne jamais déplacer, renommer ou réécrire l'existant sans demander.
 
 ## Arriver en plein projet
@@ -155,7 +181,12 @@ FINI QUAND : [critères vérifiables]
 1. Prendre la première étape non faite dans `PLAN.md`.
 2. Écrire le prompt au niveau le plus bas qui suffit, puis le faire.
 3. Vérifier pour de vrai : lancer, tester, capture. Corriger.
-4. Montrer le résultat en 5 lignes : fait, preuve, limite, prochaine étape.
+4. Montrer la fiche de livraison, une ligne par point :
+   - **Marche** : ce qui a été vérifié, et comment
+   - **Cassé ou manquant** : ce qui reste, sans le cacher
+   - **Deviné** : les choix faits sans demander
+   - **Pas testé** : ce que seul l'utilisateur peut juger en jouant
+   - **Ensuite** : la prochaine étape
 5. Attendre la validation.
 6. Validé : écrire la trace, cocher, passer à la suite. Refusé : corriger, rien n'est noté comme fait.
 
@@ -184,7 +215,7 @@ Les portes, dans l'ordre. On ne passe à la suivante qu'avec une preuve et la va
 4. **Coupe** : proposer jusqu'à 3 choses à retirer ou à reporter. L'utilisateur choisit.
 5. **Solide** : tests passés, y compris sur les anciennes fonctions.
 
-Idée du studio inspirée de [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT) ; méthode et textes propres à Promptcade.
+Studio, prototype dans le navigateur, panneau de réglages et fiche de livraison inspirés de [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT) ; méthode et textes propres à Promptcade.
 
 ## Vérifier avec QA Red Team Agent
 [QA Red Team Agent](https://github.com/Paria-hub/qa-red-team-agent) (MIT, gratuit, même auteur que Promptcade) attaque le jeu comme un joueur qui veut le casser, puis rend un verdict GO ou NO-GO avec des preuves.

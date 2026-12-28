@@ -172,6 +172,8 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Un jeu fluide | 02 › Optimisation ; 02 › Optimisation de plus | mesurer avant de corriger |
 | Un objet dans Blender | 06 › Blender ; 06 › Blender MCP ; 02 › Matériaux PBR | échelle, pivot, export |
 | Commencer un projet | 21 › Lancement d'un projet ; 16 › Trouver et cadrer l'idée ; 21 › Chats séparés | petite taille, une seule validation |
+| Savoir si une idée est amusante | 21 › Tester l'idée dans le navigateur ; 16 › Étapes de fabrication ; 06 › Web (three.js, Babylon.js, Phaser…) | formes simples, prêt à jeter |
+| Régler une sensation | 21 › Panneau de réglages ; 04 › Game feel | noter les valeurs qui plaisent |
 | Aider sur un projet en cours | 21 › Arriver en plein projet ; 21 › Éviter de se relire en boucle ; 16 › Tests et bugs | garder le style en place |
 | Voir où en sont plusieurs chats | 21 › Lire une catégorie de chats ; 21 › Boucle de travail ; 16 › Organisation | choix contraires entre les chats |
 | Continuer un projet | 21 › Boucle de travail ; 21 › Éviter de se relire en boucle ; 16 › Travailler avec une IA | mémoire lue en premier |

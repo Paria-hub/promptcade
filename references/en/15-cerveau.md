@@ -172,6 +172,8 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | A smooth game | 02 › Optimization; 02 › More optimization | measure before fixing |
 | An object in Blender | 06 › Blender; 06 › Blender MCP; 02 › PBR materials | scale, pivot, export |
 | Starting a project | 21 › Launching a project; 16 › Finding and framing the idea; 21 › Separate chats | small size, a single approval |
+| Finding out if an idea is fun | 21 › Testing the idea in the browser; 16 › Building stages; 06 › Web (three.js, Babylon.js, Phaser…) | simple shapes, ready to throw away |
+| Tuning a feeling | 21 › Tuning panel; 04 › Game feel | note the values that feel right |
 | Helping on a project under way | 21 › Joining a project midway; 21 › Avoiding rereading in circles; 16 › Tests and bugs | keep the existing style |
 | Seeing where several chats stand | 21 › Reading a category of chats; 21 › Work loop; 16 › Organization | conflicting choices between chats |
 | Continuing a project | 21 › Work loop; 21 › Avoiding rereading in circles; 16 › Working with an AI | memory read first |
