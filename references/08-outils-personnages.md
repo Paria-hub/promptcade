@@ -41,6 +41,8 @@ Une licence GPL/AGPL porte sur l'OUTIL. Pour les modèles exportés, lire la pag
 |---|---|---|---|
 | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Formes de bouche depuis un son | Voir LICENSE.md du dépôt | Idéal en 2D |
 | [uLipSync](https://github.com/hecomi/uLipSync) | Lèvres en temps réel, Unity | MIT | |
+| [Kokoro](https://github.com/hexgrad/kokoro) | Voix par IA à partir d'un texte, en local | Apache-2.0 | Peu de choix en français |
+| [MeloTTS](https://github.com/myshell-ai/MeloTTS) | Voix par IA à partir d'un texte, en local | MIT | Plusieurs langues, dont le français |
 
 ## Alléger et préparer
 | Outil | Usage | Licence | À savoir |
