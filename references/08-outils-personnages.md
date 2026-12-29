@@ -41,6 +41,7 @@ Une licence GPL/AGPL porte sur l'OUTIL. Pour les modèles exportés, lire la pag
 |---|---|---|---|
 | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Formes de bouche depuis un son | Voir LICENSE.md du dépôt | Idéal en 2D |
 | [uLipSync](https://github.com/hecomi/uLipSync) | Lèvres en temps réel, Unity | MIT | |
+| [ElevenLabs](https://elevenlabs.io) | Voix par IA à partir d'un texte (service en ligne) | Propriétaire, voir les [conditions](https://elevenlabs.io/terms-of-use) | Offre gratuite sans usage commercial : pour vendre le jeu, prendre une offre payante |
 
 ## Alléger et préparer
 | Outil | Usage | Licence | À savoir |

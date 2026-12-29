@@ -41,6 +41,7 @@ A GPL/AGPL license covers the TOOL. For exported models, read the tool's license
 |---|---|---|---|
 | [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) | Mouth shapes from a sound | See LICENSE.md in the repository | Ideal in 2D |
 | [uLipSync](https://github.com/hecomi/uLipSync) | Real-time lips, Unity | MIT | |
+| [ElevenLabs](https://elevenlabs.io) | AI voices from text (online service) | Proprietary, see the [terms](https://elevenlabs.io/terms-of-use) | Free plan has no commercial use: to sell the game, take a paid plan |
 
 ## Lightening and preparing
 | Tool | Use | License | Good to know |
