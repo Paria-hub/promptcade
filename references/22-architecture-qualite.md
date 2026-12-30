@@ -121,6 +121,8 @@ Pièges connus :
 - Une CI hébergée peut devenir payante, et compiler un gros moteur y est lourd : commencer par des contrôles sur le PC.
 
 ## Équivalences par logiciel
+Le guide est détaillé pour Unreal et C++. Pour les autres logiciels, ce sont seulement des bases : le dire à l'utilisateur et vérifier dans la doc officielle.
+
 **Unreal**
 - Dossiers : `Source/<Module>/<Sujet>/`. `Public/` et `Private/` deviennent utiles quand un module sert à d'autres modules.
 - Modules : en garder un tant que le projet est petit ; séparer d'abord le code d'éditeur, puis selon un vrai besoin.

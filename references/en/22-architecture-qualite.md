@@ -121,6 +121,8 @@ Known traps:
 - Hosted CI can become paid, and building a large engine there is heavy: start with checks on the PC.
 
 ## Equivalents by software
+The guide is detailed for Unreal and C++. For other software these are only the basics: tell the user and check the official documentation.
+
 **Unreal**
 - Folders: `Source/<Module>/<Topic>/`. `Public/` and `Private/` become useful when a module serves other modules.
 - Modules: keep one while the project is small; separate editor code first, then only for a real need.

@@ -105,7 +105,7 @@ Your `preferences.md` stays in place.
 | `/promptcade approve` | Records the approved step |
 | `/promptcade status` | Sums up where the project stands |
 | `/promptcade studio [feature]` | Takes an important feature through design, art, code, sound and QA, one gate at a time |
-| `/promptcade architecture [audit, docs, makefile…]` | Makes the code and project readable for other devs |
+| `/promptcade architecture [audit, docs, makefile…]` | Makes the code and project readable for other devs (Unreal and C++ for now) |
 | `/promptcade short` | Talks too much? Shorter answers; `normal` to go back |
 | `/promptcade language [english or french]` | Sets the language of the explanations |
 

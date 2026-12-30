@@ -107,7 +107,7 @@ Ton fichier `preferences.md` reste en place.
 | `/promptcade valide` | Enregistre l'étape validée |
 | `/promptcade bilan` | Résume où en est le projet |
 | `/promptcade studio [fonction]` | Fait passer une fonction importante par le design, l'art, le code, le son et la QA, une porte à la fois |
-| `/promptcade architecture [audit, docs, makefile…]` | Rend le code et le projet lisibles pour d'autres devs |
+| `/promptcade architecture [audit, docs, makefile…]` | Rend le code et le projet lisibles pour d'autres devs (Unreal et C++ pour l'instant) |
 | `/promptcade court` | Il parle trop ? Réponses plus courtes ; `normal` pour revenir |
 | `/promptcade langue [français ou anglais]` | Choisit la langue des explications |
 
