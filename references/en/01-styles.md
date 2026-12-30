@@ -73,6 +73,9 @@ Pick ONE main style, then 1 or 2 moods at most. Mixing "photorealistic" and "cel
 - nine-slice sprites: stretchable interface frames
 - normal-mapped sprites: 2D sprites that react to light
 - parallax layers: layers that scroll at different speeds
+- parallax scroll factor: speed of each layer relative to the camera, tuned by eye (sky 0.1; mountains 0.3; trees 0.6; ground 1; foreground leaves 1.3)
+- infinite background loop: seamless image repeated, each copy that leaves the screen moves back in front
+- perspective camera parallax: layers placed at different depths, the camera creates the effect by itself; also works in 3D
 - HD-2D: pixel sprites in a 3D set with modern effects
 - cutout animation: 2D character made of jointed pieces
 - frame-by-frame animation: every frame drawn
