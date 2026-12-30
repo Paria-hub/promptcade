@@ -54,6 +54,7 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | put an animation on another character | animation retargeting |
 | the cape or hair moves | secondary motion |
 | the clothes do not follow the body | automatic skinning transfer |
+| the clothes do not crease when the arm bends (wrinkle effect) | dynamic wrinkle maps |
 | the AI-made model is a mess | QuadriFlow remesh |
 | limp body when they die | ragdoll physics asset |
 | the mouth talks | lip sync |
@@ -123,6 +124,11 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | the flashes hurt my eyes | flash intensity slider |
 | read what the characters say | closed captions |
 | the game makes me nauseous | field of view slider |
+| my code is a maze | separation of concerns |
+| nobody understands my project | README + ARCHITECTURE.md |
+| why did we make that choice | ADR (architecture decision record) |
+| one command to run everything | Makefile / task runner |
+| tidy up without breaking anything | behavior-preserving refactoring |
 
 ## The threads
 
@@ -181,6 +187,7 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | Fixing and testing | 16 › Tests and bugs; 04 › Code quality | steps to trigger the bug again |
 | An important feature | 21 › Studio mode; 16 › Finding and framing the idea; 16 › Tests and bugs | playable before beautiful |
 | Being sure before release | 21 › Checking with QA Red Team Agent; 16 › Tests and bugs; 16 › Final version | proof for every test |
+| Bringing in other devs | 22 › Quality levels; 22 › Project documents; 23 › README.md template | asset licenses, no personal path |
 | Showing the game | 16 › Page and presentation; 14 › Image, video and trailer | gameplay from the first seconds |
 | Releasing the game | 16 › Final version; 16 › Publishing; 16 › Rights and rules | credits, platform fees |
 
@@ -203,13 +210,15 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 |---|---|
 | Accessibility | 17 › Seeing; 17 › Hearing; 17 › Moving; 17 › Understanding |
 | Animation | 03 › In-game animation; 03 › Animation principles |
+| Architecture of the project | 22 › Method; 22 › Code architecture |
 | Blender | 06 › Blender; 06 › Blender MCP |
 | Bugs | 16 › Tests and bugs |
+| C++ and headers | 22 › C++ and headers |
 | Camera | 02 › Camera and cinematics; 02 › More camera |
 | Characters | 03 › Creating the character; 08 › Creating a character |
 | Cities | 09 › Roads and cities |
 | Clothes | 03 › Hair and clothes |
-| Code | 04 › Code architecture; 04 › Code quality |
+| Code | 04 › Code architecture; 04 › Code quality; 22 › Readable code |
 | Combat | 04 › Combat; 04 › More combat |
 | Credits | 14 › Credits template; 14 › Reading a license |
 | Dialogue | 11 › Writing dialogue |
@@ -247,6 +256,7 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | Sounds | 05 › Sounds; 05 › Creating sounds |
 | Story | 11 › Story basics |
 | Styles | the whole of file 01 |
+| Technical documentation | 22 › Project documents; the whole of file 23 |
 | Terrain | 02 › Terrain and vegetation; 09 › Relief and geography |
 | Tests | 16 › Tests and bugs |
 | Trailer | 16 › Page and presentation |

@@ -1,7 +1,7 @@
 ---
 name: promptcade
-description: "Propose les bons mots-clés techniques et écrit le prompt final pour créer ou continuer un jeu vidéo (Unity, Unreal, Blender, Blender MCP, Roblox, web/three.js, Godot), dans tous les styles (réaliste, semi-réaliste, cartoon, anime, pixel, low poly) et tous les genres Steam. À utiliser quand l'utilisateur demande des mots-clés, un lexique, un prompt de jeu, d'améliorer un prompt ou un rendu, comment décrire un effet, ou créer une map, un niveau ou un monde, ou des packs et outils gratuits (3D, textures, sons, musique, effets, interface) avec leurs crédits. Aussi quand l'utilisateur demande de l'aide sur un jeu déjà en cours (bug, amélioration, ajout, reprise après une pause), et pour lancer et organiser un projet : plan, dossiers, chats séparés par sujet, étapes qui s'enchaînent, trace Obsidian après validation. Aussi pour relire une catégorie de plusieurs chats du même projet et proposer ce qu'il manque."
-argument-hint: "[project | help | category | next | batch | approve | status | studio | short | normal | language] or [light | medium | strong | very strong | max] + idea (FR: projet, aide, categorie, suite, lot, valide, bilan, studio, court, normal, langue ; faible à max fort)"
+description: "Propose les bons mots-clés techniques et écrit le prompt final pour créer ou continuer un jeu vidéo (Unity, Unreal, Blender, Blender MCP, Roblox, web/three.js, Godot), dans tous les styles (réaliste, semi-réaliste, cartoon, anime, pixel, low poly) et tous les genres Steam. À utiliser quand l'utilisateur demande des mots-clés, un lexique, un prompt de jeu, d'améliorer un prompt ou un rendu, comment décrire un effet, ou créer une map, un niveau ou un monde, ou des packs et outils gratuits (3D, textures, sons, musique, effets, interface) avec leurs crédits. Aussi quand l'utilisateur demande de l'aide sur un jeu déjà en cours (bug, amélioration, ajout, reprise après une pause), et pour lancer et organiser un projet : plan, dossiers, chats séparés par sujet, étapes qui s'enchaînent, trace Obsidian après validation. Aussi pour relire une catégorie de plusieurs chats du même projet et proposer ce qu'il manque. Et pour une architecture propre, un code lisible, la doc technique, un Makefile."
+argument-hint: "[project | help | category | next | batch | approve | status | studio | architecture | short | normal | language] or [light | medium | strong | very strong | max] + idea (FR: projet, aide, categorie, suite, lot, valide, bilan, studio, court, normal, langue ; faible à max fort)"
 ---
 
 # Promptcade
@@ -25,10 +25,12 @@ Les commandes et les niveaux marchent en français et en anglais, avec le même 
 | `bilan` | `status` | | | |
 | `langue` | `language` | | | |
 | `studio` | `studio` | | | |
+| `architecture` | `architecture` | | | |
 | `court` | `short` | | | |
 | `normal` | `normal` | | | |
 
 - `studio` n'est une commande que suivi d'une fonction du jeu à créer. « studio photo abandonné » est une idée de lieu.
+- `architecture` n'est une commande que seul ou suivi d'un mot sur le code ou les fichiers (`audit`, `docs`, `makefile`, nom d'un dossier). « architecture gothique » est une idée de décor.
 - Seul le début de la demande compte. Si le mot fait partie de l'idée, ce n'est ni une commande ni un niveau : « light my cave with torches » parle de lumière.
 - Quand l'utilisateur écrit en anglais, donne aussi en anglais le nom du niveau, les titres du prompt et les commandes que tu proposes.
 
@@ -93,6 +95,8 @@ L'utilisateur parle avec des mots simples et ne connaît pas les termes pros. C'
 | [19-exemples-prompts.md](references/19-exemples-prompts.md) | Prompts modèles par niveau et par logiciel, à adapter |
 | [20-memoire-projet.md](references/20-memoire-projet.md) | Règles et modèle de la mémoire par projet |
 | [21-gestion-projet.md](references/21-gestion-projet.md) | Lancer un projet, séparer les chats, enchaîner les étapes, trace Obsidian, modèles de fichiers |
+| [22-architecture-qualite.md](references/22-architecture-qualite.md) | Code lisible, structure, documentation, Makefile, outils de qualité, projet prêt pour d'autres devs |
+| [23-modeles-architecture.md](references/23-modeles-architecture.md) | Modèles : README, ARCHITECTURE, CONVENTIONS, CONTRIBUTING, ADR, Makefile, réglages de format, audit |
 
 ## Règle absolue : 100 % gratuit
 
@@ -269,6 +273,8 @@ Règles :
 **Histoire, dialogue ou quête** : lis 11. Garde l'univers et les personnages de l'utilisateur, ne les réécris pas sans demander. Sépare le prompt d'écriture (scènes, répliques, choix) du prompt technique (données, affichage, déclenchement).
 
 **Véhicule** : lis 12. Premier prompt : un cube qui roule bien, réglages en haut du fichier. Le modèle, les sons et les dégâts viennent ensuite.
+
+**Architecture, code lisible, documentation ou arrivée d'autres devs** : lis « Méthode » et « Niveaux de qualité » de 22, puis seulement la section utile ; prends dans 23 le seul modèle nécessaire. Audit en lecture seule d'abord, sans relire tout le code. Explique chaque terme pro en une phrase. Ne crée un fichier, n'installe un outil et ne déplace du code qu'après un oui.
 
 **Production, tests ou sortie** : lis la section utile de 16. Propose la prochaine étape la plus petite qui donne quelque chose de jouable.
 

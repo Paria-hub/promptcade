@@ -13,10 +13,11 @@ Goal: one idea, one approval, then the steps follow one another. Few messages, n
 | `/promptcade approve` | Writes the record, ticks the step, announces the next one |
 | `/promptcade status` | Where things stand, in 10 lines at most |
 | `/promptcade studio [feature]` | Takes an important feature through the crafts of a studio |
+| `/promptcade architecture [audit, docs, makefile…]` | Makes the code and project readable for other devs, see 22 |
 | `/promptcade short` | Shorter answers; `normal` to go back |
 | `/promptcade language [english or french]` | Sets the language of the explanations |
 
-In French: `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan`, `studio`, `court`, `normal`, `langue`.
+In French: `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan`, `studio`, `architecture`, `court`, `normal`, `langue`.
 
 These words also work in a normal sentence: "that's good", "I approve", "let's continue".
 

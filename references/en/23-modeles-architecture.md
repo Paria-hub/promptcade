@@ -1,0 +1,203 @@
+# 23 · Architecture and quality templates
+
+File templates for [22](22-architecture-qualite.md). Take only the missing ones, fill in the brackets with what the project shows, write `[to check]` for the rest. Keep the files that already exist. These templates have not been field tested yet.
+
+## README.md template
+````markdown
+# [Game name]
+[One sentence: genre, goal, mood.] State: [prototype, demo…]
+
+![Screenshot]([image path])
+
+## Install
+Software, exact versions: [engine], [compiler], [Git LFS], [others]
+1. Clone the repository, then `git lfs pull`
+2. [Build command]
+3. [Run command]
+
+## Commands
+| Goal | Command |
+|---|---|
+| Build | [command] |
+| Test | [command] |
+
+## Where to find what
+- Understand the code: [ARCHITECTURE](Docs/ARCHITECTURE.md)
+- Take part: [CONTRIBUTING](CONTRIBUTING.md)
+- Assets and licenses: [CREDITS](CREDITS.md)
+
+## Known problems
+- [problem]: [solution or workaround]
+````
+
+## ARCHITECTURE.md template
+````markdown
+# Architecture
+
+## Overview
+[Three sentences: what the game does, its main systems, how they talk to each other.]
+
+```mermaid
+flowchart TD
+  Interface --> Game
+  Game --> World
+  Game --> Core
+  World --> Core
+```
+
+## Code map
+| Folder | Role | Entry point | Must not depend on |
+|---|---|---|---|
+| [folder] | [role] | [class or file] | [folder] |
+
+## Rules never to break
+- [example: the interface never changes the state of the game]
+
+## I want to add…
+| What | Where | Example to follow |
+|---|---|---|
+| [an item, an enemy, a setting] | [folder] | [file] |
+````
+
+## CONVENTIONS.md template
+````markdown
+# Conventions
+Base: [official standard of the engine, with the link]. Here, only our choices and differences.
+
+- Language of the code and comments: [language]
+- Folders: one per game topic
+- Class and file names: [rule + one example]
+- Asset names: [prefixes + one example]
+- Lines: about 120 characters; formatted by [tool]
+- Settings: in [folder], never hard-coded
+- Paths: always relative to the project
+````
+
+## CONTRIBUTING.md template
+````markdown
+# Contributing
+1. Take a task from [list] and create a branch `feat/…`, `fix/…` or `docs/…`
+2. One topic per branch
+3. Run [check command]
+4. Open a pull request: what, why, how it was tested, a screenshot if it can be seen
+5. Another person reviews before the merge
+
+Commits: `feat: …`, `fix: …`, `docs: …`, `refactor: …`, `test: …`
+Binary files (maps, models): warn before changing them, two versions cannot be merged.
+
+## Done means
+- [ ] builds and tests pass
+- [ ] documentation updated if the behavior changes
+- [ ] no personal path or secret
+````
+
+## ADR template
+One file per decision: `Docs/adr/0001-short-title.md`.
+````markdown
+# 0001 · [Decision in one sentence]
+Date: [date] · State: [proposed, accepted, replaced by 000X]
+
+## Context
+[The problem and the constraints.]
+## Decision
+[What we do.]
+## Other choices considered
+- [option]: [why not]
+## Consequences
+- Better: [gain]
+- Worse: [accepted cost]
+````
+
+## Makefile template
+At the root. Replace the paths in brackets with the project's scripts, as relative paths. Keep the tabs.
+
+```make
+# Project shortcuts. The real scripts still work without make.
+PS := powershell -NoProfile -ExecutionPolicy Bypass -File
+
+.DEFAULT_GOAL := help
+.PHONY: help build test lint check
+
+help:
+	$(info make build : build the project)
+	$(info make test  : run the tests)
+	$(info make lint  : check the Python scripts)
+	$(info make check : check everything before a commit)
+	@exit 0
+
+build:
+	$(PS) [Tools/build.ps1]
+
+test:
+	$(PS) [Tools/test.ps1]
+
+lint:
+	ruff check [Tools]
+
+check: lint build test
+```
+
+## Format settings template
+`.editorconfig`:
+
+```ini
+root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{h,cpp,cs}]
+indent_style = tab
+indent_size = 4
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+[*.md]
+trim_trailing_whitespace = false
+```
+
+Ruff, for the Python scripts:
+
+```toml
+# pyproject.toml
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+```
+
+`.gitattributes`, for an Unreal project. Before the first push: adding it later does not move the files already recorded.
+
+```
+*.uasset filter=lfs diff=lfs merge=lfs -text
+*.umap   filter=lfs diff=lfs merge=lfs -text
+*.fbx    filter=lfs diff=lfs merge=lfs -text
+*.png    filter=lfs diff=lfs merge=lfs -text
+*.wav    filter=lfs diff=lfs merge=lfs -text
+```
+
+## Debt register template
+`Docs/DEBT.md`:
+```markdown
+| Debt | Where | What it costs | Fix when |
+|---|---|---|---|
+| [shortcut taken] | [file] | [real trouble] | [trigger] |
+```
+
+## Audit report template
+One page at most:
+```
+CURRENT LEVEL: [1 to 4] · TARGET LEVEL: [1 to 4]
+ALREADY GOOD: [3 points, with the file]
+MISSING: [piece] · [professional term explained] · [proof]
+TO DO: 1) … 2) … 3) …
+NOT CHECKED: …
+```

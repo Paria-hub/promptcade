@@ -54,6 +54,7 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | mettre une animation sur un autre perso | animation retargeting |
 | la cape ou les cheveux bougent | secondary motion |
 | l'habit ne suit pas le corps | automatic skinning transfer |
+| l'habit ne se plisse pas quand il plie le bras (wrinkle effect) | dynamic wrinkle maps |
 | le modèle fait par IA est tout brouillon | QuadriFlow remesh |
 | corps tout mou quand il meurt | ragdoll physics asset |
 | la bouche parle | lip sync |
@@ -123,6 +124,11 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | les flashs font mal aux yeux | flash intensity slider |
 | lire ce que disent les persos | closed captions |
 | le jeu donne la nausée | field of view slider |
+| mon code est un labyrinthe | separation of concerns |
+| personne ne comprend mon projet | README + ARCHITECTURE.md |
+| pourquoi on avait fait ce choix | ADR (architecture decision record) |
+| une seule commande pour tout lancer | Makefile / task runner |
+| ranger sans rien casser | behavior-preserving refactoring |
 
 ## Les fils
 
@@ -181,6 +187,7 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Corriger et tester | 16 › Tests et bugs ; 04 › Qualité du code | étapes pour refaire le bug |
 | Une fonction importante | 21 › Mode studio ; 16 › Trouver et cadrer l'idée ; 16 › Tests et bugs | jouable avant d'être beau |
 | Être sûr avant de sortir | 21 › Vérifier avec QA Red Team Agent ; 16 › Tests et bugs ; 16 › Version finale | une preuve pour chaque test |
+| Faire venir d'autres devs | 22 › Niveaux de qualité ; 22 › Documents du projet ; 23 › Modèle de README.md | licences des assets, aucun chemin personnel |
 | Montrer le jeu | 16 › Page et présentation ; 14 › Image, vidéo et bande-annonce | du jeu dès les premières secondes |
 | Sortir le jeu | 16 › Version finale ; 16 › Publication ; 16 › Droits et règles | crédits, frais de la plateforme |
 
@@ -204,14 +211,17 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Accessibilité | 17 › Voir ; 17 › Entendre ; 17 › Bouger ; 17 › Comprendre |
 | Ambiances | 01 › Ambiances ; 01 › Ambiances de plus |
 | Animation | 03 › Animation en jeu ; 03 › Principes d'animation |
+| Architecture du projet | 22 › Méthode ; 22 › Architecture du code |
 | Bande-annonce | 16 › Page et présentation |
 | Blender | 06 › Blender ; 06 › Blender MCP |
 | Bugs | 16 › Tests et bugs |
+| C++ et headers | 22 › C++ et headers |
 | Caméra | 02 › Caméra et cinématique ; 02 › Caméra de plus |
-| Code | 04 › Architecture du code ; 04 › Qualité du code |
+| Code | 04 › Architecture du code ; 04 › Qualité du code ; 22 › Code lisible |
 | Combat | 04 › Combat ; 04 › Combat de plus |
 | Crédits | 14 › Modèle de crédits ; 14 › Lire une licence |
 | Dialogues | 11 › Écriture des dialogues |
+| Documentation technique | 22 › Documents du projet ; tout le fichier 23 |
 | Eau | 02 › Eau |
 | Économie du jeu | 04 › Progression et économie |
 | Effets visuels | 05 › Bases des particules ; 05 › Effets du monde |

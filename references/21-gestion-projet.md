@@ -13,10 +13,11 @@ But : une idée, une validation, puis les étapes s'enchaînent. Peu de messages
 | `/promptcade valide` | Écrit la trace, coche l'étape, annonce la suivante |
 | `/promptcade bilan` | Où on en est, en 10 lignes maximum |
 | `/promptcade studio [fonction]` | Fait passer une fonction importante par les métiers d'un studio |
+| `/promptcade architecture [audit, docs, makefile…]` | Rend le code et le projet lisibles pour d'autres devs, voir 22 |
 | `/promptcade court` | Réponses plus courtes ; `normal` pour revenir |
 | `/promptcade langue [français ou anglais]` | Choisit la langue des explications |
 
-En anglais : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `studio`, `short`, `normal`, `language`.
+En anglais : `project`, `help`, `category`, `next`, `batch`, `approve`, `status`, `studio`, `architecture`, `short`, `normal`, `language`.
 
 Ces mots marchent aussi dans une phrase normale : « c'est bon », « je valide », « on continue ».
 
