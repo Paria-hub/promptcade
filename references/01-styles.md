@@ -73,6 +73,9 @@ Choisir UN style principal, puis 1 ou 2 ambiances maximum. Mélanger « photoré
 - nine-slice sprites : cadres d'interface étirables
 - normal-mapped sprites : sprites 2D qui réagissent à la lumière
 - parallax layers : plans qui défilent à vitesses différentes
+- parallax scroll factor : vitesse de chaque plan par rapport à la caméra, à régler à l'œil (ciel 0,1 ; montagnes 0,3 ; arbres 0,6 ; sol 1 ; feuillage devant 1,3)
+- infinite background loop : image sans raccord répétée, chaque copie sortie de l'écran repasse devant
+- perspective camera parallax : plans posés à des profondeurs différentes, la caméra crée l'effet seule ; marche aussi en 3D
 - HD-2D : sprites pixel dans un décor 3D avec effets modernes
 - cutout animation : personnage 2D en pièces articulées
 - frame-by-frame animation : chaque image dessinée

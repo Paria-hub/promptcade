@@ -17,6 +17,8 @@ Engine prices: Unity Personal is free below $200,000 of revenue and funding over
 - Substrate materials: layered materials
 - Toon Shader BSDF: built-in cartoon shading (5.8, experimental)
 - Material Instances: quick material variants
+- Bump Offset: parallax on a 3D surface (bricks, cobblestones) with a height map, low Height Ratio (0.005 in the docs) or the texture slides ([docs](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-bump-offset-in-unreal-engine))
+- Mesh Decals: edge decals and details stuck to a 3D model ([docs](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-mesh-decals-in-unreal-engine))
 - Material Parameter Collection: global shader settings
 - Runtime Virtual Texturing: blends objects into the terrain
 - Sky Atmosphere: physical sky
@@ -108,6 +110,7 @@ Engine prices: Unity Personal is free below $200,000 of revenue and funding over
 - SaveGame object: saving
 - HLOD Layers: merged distance
 - Paper 2D: sprites
+- Paper 2D parallax scrolling: 2D layers that scroll endlessly ([Paper 2D docs](https://dev.epicgames.com/documentation/en-us/unreal-engine/2d-in-unreal-engine), [tutorial](https://dev.epicgames.com/community/learning/tutorials/lwBe/2d-parallax-scrolling-in-unreal-engine-5))
 - UMG Widget Animation: interface animation
 - UMG Viewmodel: interface bound to data
 - Widget Component: interface inside the world

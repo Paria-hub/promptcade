@@ -17,6 +17,8 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - Substrate materials : matériaux en couches
 - Toon Shader BSDF : ombrage cartoon intégré (5.8, expérimental)
 - Material Instances : variantes rapides de matériau
+- Bump Offset : parallaxe sur une surface 3D (briques, pavés) avec une height map, Height Ratio faible (0,005 dans la doc) sinon la texture glisse ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-bump-offset-in-unreal-engine))
+- Mesh Decals : edge decals et détails collés sur un modèle 3D ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-mesh-decals-in-unreal-engine))
 - Material Parameter Collection : réglages globaux de shaders
 - Runtime Virtual Texturing : fond les objets dans le terrain
 - Sky Atmosphere : ciel physique
@@ -108,6 +110,7 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - SaveGame object : sauvegarde
 - HLOD Layers : lointain fusionné
 - Paper 2D : sprites
+- Paper 2D parallax scrolling : plans 2D qui défilent sans fin ([doc Paper 2D](https://dev.epicgames.com/documentation/en-us/unreal-engine/2d-in-unreal-engine), [tutoriel](https://dev.epicgames.com/community/learning/tutorials/lwBe/2d-parallax-scrolling-in-unreal-engine-5))
 - UMG Widget Animation : animation d'interface
 - UMG Viewmodel : interface liée aux données
 - Widget Component : interface dans le monde
