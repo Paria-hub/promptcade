@@ -435,6 +435,7 @@ Gratuit. Sert à modeler, texturer, faire le squelette et animer avant d'exporte
 - Modifier stack : effets non destructifs
 - Mirror modifier : modeler une moitié
 - Bevel modifier : arêtes adoucies
+- edge decal strips : dupliquer les arêtes, en faire des bandes, les décaler un peu de la surface, puis les déplier sur une trim sheet avec transparence
 - Shrinkwrap modifier : coller un habit ou une retopologie au corps
 - Data Transfer modifier : copier poids ou normales
 - Geometry Nodes : modèles et décors par règles

@@ -92,6 +92,9 @@ Valid in every engine. Engine-specific names are in `06-moteurs.md`.
 - tiling textures: textures that repeat without a seam
 - texel density: the same sharpness on every object
 - decals: projected stickers (blood, impacts, posters)
+- edge decals: strips of wear laid along the edges, detail without high poly
+- mesh decals: details stuck to the surface with geometry (screws, seams, scratches)
+- decal overdraw and z-fighting: too many stacked transparent strips slow the game down, too small an offset flickers
 - vertex painting: material blending painted on the model
 - emissive mask: glowing areas of a material
 - detail mapping: second fine texture visible up close
