@@ -104,6 +104,10 @@ Choisir UN style principal, puis 1 ou 2 ambiances maximum. Mélanger « photoré
 - dreamlike surrealism : espaces impossibles, logique de rêve
 - liminal space : lieux vides et familiers, malaise
 - analog horror : VHS, bandes abîmées, signal instable
+- found footage camera : caméscope tenu à la main, image qui tremble, date et batterie à l'écran
+- field guide pages : carnet trouvé dans le jeu, croquis de la créature et notes manuscrites
+- survival rules signage : panneaux de règles étranges, qui font peur sans montrer le danger
+- satellite map mystery : carte vue du ciel avec un détail anormal à repérer
 - cosmic horror scale : gigantisme, l'humain est minuscule
 - folk horror : rites, campagne, bois et paille
 - body horror : anatomie déformée
