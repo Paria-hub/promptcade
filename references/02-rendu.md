@@ -92,6 +92,9 @@ Valable dans tous les moteurs. Les noms propres à un moteur sont dans `06-moteu
 - tiling textures : textures répétables sans raccord
 - texel density : même netteté sur tous les objets
 - decals : autocollants projetés (sang, impacts, affiches)
+- edge decals : bandes d'usure posées sur les arêtes, détail sans high poly
+- mesh decals : détails collés sur la surface par de la géométrie (vis, joints, rayures)
+- decal overdraw and z-fighting : trop de bandes transparentes superposées ralentissent, un décalage trop faible scintille
 - vertex painting : mélange de matières peint sur le modèle
 - emissive mask : zones lumineuses d'un matériau
 - detail mapping : seconde texture fine visible de près

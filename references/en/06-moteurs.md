@@ -435,6 +435,7 @@ Free. Used to model, texture, build the skeleton and animate before exporting to
 - Modifier stack: non-destructive effects
 - Mirror modifier: model one half
 - Bevel modifier: softened edges
+- edge decal strips: duplicate the edges, turn them into strips, offset them slightly from the surface, then unwrap them onto a trim sheet with transparency
 - Shrinkwrap modifier: stick a garment or retopology to the body
 - Data Transfer modifier: copy weights or normals
 - Geometry Nodes: models and sets by rules
