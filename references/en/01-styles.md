@@ -104,6 +104,10 @@ Pick ONE main style, then 1 or 2 moods at most. Mixing "photorealistic" and "cel
 - dreamlike surrealism: impossible spaces, dream logic
 - liminal space: empty, familiar places that feel uneasy
 - analog horror: VHS, damaged tapes, unstable signal
+- found footage camera: handheld camcorder, shaky image, date and battery on screen
+- field guide pages: notebook found in the game, sketches of the creature and handwritten notes
+- survival rules signage: signs with strange rules, scary without showing the danger
+- satellite map mystery: map seen from the sky with an abnormal detail to spot
 - cosmic horror scale: gigantic scale, humans are tiny
 - folk horror: rituals, countryside, wood and straw
 - body horror: distorted anatomy
