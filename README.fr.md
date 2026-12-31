@@ -48,14 +48,14 @@ TECHNIQUE :
 - Swept collision detection : Physics.SphereCast le long de la lame, active seulement pendant les active frames, avec Animation Event.
 - Hit stop : 70 ms, en ralentissant l'Animator des deux persos, pas tout le jeu.
 - Hit reaction : direction selon le sens du coup.
-- Trauma-based camera shake : Cinemachine Impulse, 0,15 s qui décroît.
+- Trauma-based camera shake : Cinemachine Impulse, 0,15 s qui décroît, force réglable de 0 à 100 % dans les options.
 - Hit sparks : 12 particules orientées selon la normale de l'impact, en object pooling.
 - Layered sound design : souffle, choc, résonance, hauteur aléatoire de ±7 %.
 - Slash trail : Trail Renderer de 0,12 s, pendant l'attaque seulement.
 - Input buffering : 120 ms pour enchaîner.
 CONTRAINTES : 60 images par seconde avec 10 ennemis, réglages regroupés dans un ScriptableObject. Uniquement des outils et assets gratuits, licence vérifiée.
 Vérifie la version des packages avant de coder. Lance la scène, regarde une capture au moment de l'impact, corrige.
-FINI QUAND : un coup ne touche qu'une fois par attaque ; gel, secousse, étincelles et son arrivent ensemble ; aucun coup rapide ne traverse l'ennemi ; aucune erreur dans la console.
+FINI QUAND : un coup ne touche qu'une fois par attaque ; gel, secousse, étincelles et son arrivent ensemble ; aucun coup rapide ne traverse l'ennemi ; à 0 % de secousse, la caméra reste fixe et l'impact reste lisible ; aucune erreur dans la console.
 ```
 
 Cet exemple vient d'un [modèle du lexique](references/19-exemples-prompts.md). Il n'a pas encore été testé dans un jeu. Dans ton projet, Promptcade remplit les crochets avec ce qu'il trouve, et ton résultat sera différent.

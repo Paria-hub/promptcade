@@ -221,7 +221,7 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Combat | 04 › Combat ; 04 › Combat de plus |
 | Crédits | 14 › Modèle de crédits ; 14 › Lire une licence |
 | Dialogues | 11 › Écriture des dialogues |
-| Documentation technique | 22 › Documents du projet ; tout le fichier 23 |
+| Documentation technique | 22 › Documents du projet ; le seul modèle utile de 23 |
 | Eau | 02 › Eau |
 | Économie du jeu | 04 › Progression et économie |
 | Effets visuels | 05 › Bases des particules ; 05 › Effets du monde |

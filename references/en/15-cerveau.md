@@ -256,7 +256,7 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | Sounds | 05 › Sounds; 05 › Creating sounds |
 | Story | 11 › Story basics |
 | Styles | the whole of file 01 |
-| Technical documentation | 22 › Project documents; the whole of file 23 |
+| Technical documentation | 22 › Project documents; only the template needed from 23 |
 | Terrain | 02 › Terrain and vegetation; 09 › Relief and geography |
 | Tests | 16 › Tests and bugs |
 | Trailer | 16 › Page and presentation |

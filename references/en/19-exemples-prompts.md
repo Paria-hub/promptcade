@@ -20,7 +20,7 @@ CONTEXT: Unity [version], [URP or HDRP]. The player and the enemy exist in [scen
 TECHNIQUE:
 - Swept collision detection: Physics.SphereCast along the blade, active only during the active frames, with an Animation Event.
 - Hit stop: 70 ms, by slowing the Animator of both characters, not the whole game.
-- Trauma-based camera shake: Cinemachine Impulse, 0.15 s, fading out.
+- Trauma-based camera shake: Cinemachine Impulse, 0.15 s, fading out, strength adjustable from 0 to 100% in the options.
 - Slash trail: 0.12 s Trail Renderer, during the attack only.
 - Hit sparks: 12 particles oriented along the impact normal, with object pooling.
 - Hit reaction: direction depends on the direction of the blow.
@@ -28,7 +28,7 @@ TECHNIQUE:
 - Input buffering: 120 ms to chain attacks.
 CONSTRAINTS: 60 frames per second with 10 enemies, settings grouped in a ScriptableObject. Free tools and assets only, licenses checked.
 Check the package versions before coding. Run the scene, look at a screenshot at the moment of impact, fix.
-DONE WHEN: a blow hits only once per attack; the 4 responses happen together; no blow passes through at high speed; no error in the console.
+DONE WHEN: a blow hits only once per attack; the 4 responses happen together; no blow passes through at high speed; at 0% shake, the camera stays still and the impact stays readable; no error in the console.
 ```
 
 ## Strong: sword combat (Roblox)
@@ -56,11 +56,11 @@ TECHNIQUE:
 - VFX timing: 0.05 s flash, 0.4 s fireball, 3 s smoke.
 - Shockwave ring with screen-space distortion, 0.3 s.
 - Flipbook texture for the fire and smoke, embers as GPU particles.
-- Camera Shake asset depending on distance.
+- Camera Shake asset depending on distance, strength adjustable from 0 to 100% in the options.
 - Impulse force on nearby objects, 30 pieces of debris at most, recycled.
 - Sound Attenuation asset, deep up close, muffled from afar.
 CONSTRAINTS: effect scalability tiers with 3 levels, cost measured with Unreal Insights. Free tools and assets only, licenses checked.
-DONE WHEN: the 3 beats can be told apart; the smoke does not hide the enemy for more than 1 s; 3 explosions at once stay smooth.
+DONE WHEN: the 3 beats can be told apart; the smoke does not hide the enemy for more than 1 s; 3 explosions at once stay smooth; at 0% shake, the camera stays still and the explosion stays readable.
 ```
 
 ## Strong: game-ready object (Blender MCP)

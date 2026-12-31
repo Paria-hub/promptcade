@@ -31,6 +31,8 @@ Software, exact versions: [engine], [compiler], [Git LFS], [others]
 ````
 
 ## ARCHITECTURE.md template
+In the diagram, one arrow = one dependency seen in the project: `*.Build.cs` for Unreal, `.asmdef` for Unity, includes or imports elsewhere. Do not draw any assumed layer or arrow. Without proof, remove the diagram and write `[to check]`.
+
 ````markdown
 # Architecture
 
@@ -39,10 +41,7 @@ Software, exact versions: [engine], [compiler], [Git LFS], [others]
 
 ```mermaid
 flowchart TD
-  Interface --> Game
-  Game --> World
-  Game --> Core
-  World --> Core
+  A["[module A]"] -->|"[file that proves it]"| B["[module B]"]
 ```
 
 ## Code map
@@ -111,6 +110,11 @@ Date: [date] · State: [proposed, accepted, replaced by 000X]
 ## Makefile template
 At the root. Replace the paths in brackets with the project's scripts, as relative paths. Keep the tabs.
 
+- Write only the targets whose command exists in the project; remove the others from `.PHONY`, `help` and `check`.
+- PowerShell and Ruff are examples: keep them only if the project already uses them.
+- `test: build` makes the tests wait for the build. Remove it only if the tests do not use the build output; in that case, write `check: lint build test`.
+- After approval and writing, try `make check`, then `make -j3 check` starting from a folder with no build output.
+
 ```make
 # Project shortcuts. The real scripts still work without make.
 PS := powershell -NoProfile -ExecutionPolicy Bypass -File
@@ -128,13 +132,13 @@ help:
 build:
 	$(PS) [Tools/build.ps1]
 
-test:
+test: build
 	$(PS) [Tools/test.ps1]
 
 lint:
 	ruff check [Tools]
 
-check: lint build test
+check: lint test
 ```
 
 ## Format settings template
@@ -195,9 +199,10 @@ select = ["E", "F", "I", "B"]
 ## Audit report template
 One page at most:
 ```
-CURRENT LEVEL: [1 to 4] · TARGET LEVEL: [1 to 4]
-ALREADY GOOD: [3 points, with the file]
-MISSING: [piece] · [professional term explained] · [proof]
+TO CHANGE A GAME RULE: where to act [file] · who reviews [person or role, to confirm] · how to check [test and expected result]
+CURRENT LEVEL: [1 to 4, "level 1 not reached" or "undetermined"] · TARGET LEVEL: [1 to 4]
+ALREADY GOOD: [up to 3 points, with the file]
+MISSING: [piece] · [professional term explained] · [where it was searched for]
 TO DO: 1) … 2) … 3) …
-NOT CHECKED: …
+NOT CHECKED: [point] · [why]
 ```

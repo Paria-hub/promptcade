@@ -6,15 +6,24 @@ But : qu'un développeur inconnu puisse installer, comprendre et modifier le pro
 1. **Demander le but** seulement s'il n'est pas clair : préparer l'arrivée de devs, ranger, ou démarrer un projet neuf.
 2. **Lire peu** : liste des dossiers, consignes IA, carte du projet, fichiers de build. N'ouvrir un fichier de code que si une question précise l'exige. Si l'utilisateur interdit de relire le code, s'y tenir et écrire `[à vérifier]` là où il manque une information.
 3. **Chercher l'existant** : un document qui répond déjà à la question se complète ou se relie, il ne se refait pas.
-4. **Remplir la grille** de « Niveaux de qualité » : présent, en partie, absent. Une preuve par ligne (nom du fichier).
+4. **Remplir la grille** de « Niveaux de qualité » : présent, en partie, absent, non vérifié. Une preuve par ligne (nom du fichier). « Absent » veut dire cherché et pas trouvé : dire où. « Non vérifié » veut dire pas regardé ou impossible à savoir.
 5. **Proposer 3 actions au plus**, de la plus utile à la moins utile, avec le terme pro et une phrase simple.
 6. **Agir après accord**, une action à la fois : documents d'abord, outils ensuite, déplacement de code en dernier.
 7. **Prouver** : compiler et tester avant et après. Dire ce qui n'a pas été testé.
 
+Ce que chaque demande doit rendre, et où s'arrêter :
+
+| Demande | À fournir | Point d'arrêt |
+|---|---|---|
+| `architecture` seul ou `audit` | risques classés, preuves, 3 actions au plus | lecture seule : ne lancer aucun script, ne rien écrire, pas de prompt créatif |
+| `docs` | documents utiles déjà présents, une seule modification minimale | attendre l'accord sur le fichier et le changement ; garder les liens valides |
+| `makefile` | commandes existantes, prérequis, cibles possibles par plateforme | attendre l'accord avant d'écrire, puis tester en série et en parallèle |
+| un dossier, comme `Source/Combat` | son rôle, ses points d'entrée, ses dépendances observées | rester dans ce dossier ; signaler les liens impossibles à vérifier |
+
 Interdits : tout réécrire d'un coup, mélanger rangement et nouvelle fonction dans un même commit, inventer une architecture que le code n'a pas, ajouter une couche « au cas où ».
 
 ## Niveaux de qualité
-Finir un niveau avant le suivant. Un petit jeu solo prêt à être partagé s'arrête au niveau 2.
+Finir un niveau avant le suivant. S'il manque une pièce du niveau 1, écrire « niveau 1 non atteint » ; si trop de points ne sont pas vérifiés, écrire « indéterminé ». Un petit jeu solo prêt à être partagé s'arrête au niveau 2.
 
 | Niveau | Ce qu'il faut | Pourquoi |
 |---|---|---|
@@ -51,7 +60,7 @@ Les termes déjà expliqués ailleurs (data-driven design, event bus, single res
 - editor and dev code isolation : les outils de travail ne partent pas dans le jeu final
 - YAGNI : ne pas construire ce dont personne n'a besoin aujourd'hui
 
-Couches conseillées, chacune ne connaît que celles du dessous :
+Couches conseillées, chacune ne connaît que celles du dessous. C'est un but possible, pas une description du projet : ne jamais les recopier dans un audit ou un schéma sans preuve.
 
 ```
 Interface (menus, HUD)      écoute le jeu, ne décide de rien
@@ -85,7 +94,8 @@ Règles du standard d'Epic, à vérifier dans tout projet Unreal :
 - public first : la partie publique en haut, le privé en bas
 - TObjectPtr : pour un pointeur d'objet gardé dans un `UPROPERTY` ; pointeur simple dans les fonctions
 - const correctness : `const` partout où rien ne change
-- override and final : toujours écrits sur une fonction virtuelle remplacée
+- virtual and override : les deux mots s'écrivent sur une fonction virtuelle redéfinie
+- final : seulement pour interdire aux classes filles de redéfinir la fonction ; mis partout, il bloque leur compilation
 - explicit types : `auto` seulement pour une lambda, un itérateur trop long ou un template
 - always braces : accolades même pour une seule ligne
 - out parameter prefix : `Out` devant un paramètre que la fonction remplit

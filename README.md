@@ -46,14 +46,14 @@ TECHNIQUE:
 - Swept collision detection: Physics.SphereCast along the blade, only during the active frames, driven by Animation Events.
 - Hit stop: 70 ms, by slowing the Animator of both characters, not the whole game.
 - Hit reaction: direction depends on the side of the hit.
-- Trauma-based camera shake: Cinemachine Impulse, 0.15 s, fading out.
+- Trauma-based camera shake: Cinemachine Impulse, 0.15 s, fading out, strength adjustable from 0 to 100% in the options.
 - Hit sparks: 12 particles along the impact normal, with object pooling.
 - Layered sound design: swing, impact, ring, random pitch of ±7%.
 - Slash trail: 0.12 s Trail Renderer, during the attack only.
 - Input buffering: 120 ms to chain attacks.
 CONSTRAINTS: 60 fps with 10 enemies, settings grouped in a ScriptableObject. Free tools and assets only, licenses checked.
 Check the package versions before coding. Run the scene, look at a screenshot of the impact, then fix what is wrong.
-DONE WHEN: one attack hits only once; freeze, shake, sparks and sound happen together; no fast swing passes through the enemy; no error in the console.
+DONE WHEN: one attack hits only once; freeze, shake, sparks and sound happen together; no fast swing passes through the enemy; at 0% shake, the camera stays still and the impact stays readable; no error in the console.
 ```
 
 This example comes from a [template in the lexicon](references/en/19-exemples-prompts.md). It has not been field tested yet. In your project, Promptcade fills in the brackets with what it finds, and your result will differ.
