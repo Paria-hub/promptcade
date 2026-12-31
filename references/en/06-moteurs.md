@@ -5,12 +5,13 @@ Use ONLY the section for the chosen engine. Statuses change: check the docs for 
 Engine prices: Unity Personal is free below $200,000 of revenue and funding over 12 months. Unreal is free for a game up to $1 million of revenue, then 5%. Roblox Studio, three.js and Godot are free.
 
 ## Unreal Engine
-5.8 statuses: MegaLights, Movie Render Graph and Dataflow are production-ready. Substrate and PCG have been since 5.7. Mesh Terrain and Substrate NPR shading: experimental.
+5.8 statuses: MegaLights, Movie Render Graph and Dataflow are production-ready. Substrate and PCG have been since 5.7. Mesh Terrain and Substrate NPR shading: experimental. Latest version: 5.9 (December 10, 2026).
 
 - Lumen: dynamic indirect light and reflections
 - Lumen Lite: lighter version (5.8)
 - Nanite: ultra-detailed geometry
 - Nanite Foliage: dense animated vegetation (experimental in 5.7)
+- Gaussian Splats import: scanned real place, PLY or SPZ files (5.9, experimental); better for distant scenery or reference ([notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes))
 - MegaLights: very many lights with shadows
 - Virtual Shadow Maps: high-definition shadows
 - Temporal Super Resolution (TSR): built-in upscaling
@@ -23,6 +24,7 @@ Engine prices: Unity Personal is free below $200,000 of revenue and funding over
 - Runtime Virtual Texturing: blends objects into the terrain
 - Sky Atmosphere: physical sky
 - Exponential Height Fog: fog that thickens near the ground
+- Local Fog Volume: patch of mist placed in a precise spot, lighter than volumetric fog ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/local-fog-volumes-in-unreal-engine))
 - Post Process Volume: image settings per zone
 - Niagara: effects and particles
 - Niagara modules: building blocks of an effect
@@ -31,12 +33,16 @@ Engine prices: Unity Personal is free below $200,000 of revenue and funding over
 - Niagara Ribbon Renderer: ribbons and trails
 - Niagara Fluids: simulated fire, smoke, water
 - Chaos Physics: physics engine
+- Tick Physics Async: fixed-step physics on its own thread, for stable suspensions (experimental) ([settings](https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-settings-in-the-unreal-engine-project-settings))
+- Physics Sub-Stepping: several small physics steps per frame, more stable but more expensive; do not combine with Tick Physics Async ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-sub-stepping-in-unreal-engine))
 - Chaos Destruction / Geometry Collection: breakable set
 - Chaos Cloth: fabric
 - Chaos Vehicles: vehicles
+- Chaos Modular Vehicles: vehicle made of parts that can be added or lost during play; separate plugin from Chaos Vehicles ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/chaos-modular-vehicles-overview))
 - Groom hair: hair and fur
 - MetaHuman Creator: realistic humans
 - MetaHuman Animator: face captured from a video
+- MetaHuman Collections: crowds of MetaHumans, hundreds to thousands depending on the machine (5.8, experimental) ([announcement](https://www.unrealengine.com/en-US/news/unreal-engine-5-8-is-now-available))
 - Mesh to MetaHuman: convert a face
 - Mutable: customizable characters
 - Control Rig Physics: physics inside the rig (beta in 5.8)
@@ -68,8 +74,11 @@ Engine prices: Unity Personal is free below $200,000 of revenue and funding over
 - PCG Framework: set generation
 - Procedural Vegetation Editor: tree creation
 - World Partition: large world split into cells
+- Fast Geometry Streaming: fixed scenery loaded faster with World Partition (experimental); test on a copy, only on scenery without game logic ([guide](https://dev.epicgames.com/community/learning/knowledge-base/zqzP/unreal-engine-fast-geometry-streaming-guide))
 - Data Layers: versions of the same place
+- Large World Coordinates: double-precision positions for very large maps ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/large-world-coordinates-in-unreal-engine-5))
 - Level Instances: reusable pieces of a level
+- Packed Level Blueprint: building or fixed set block grouped into one optimized object, to repeat across the city ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/level-instancing-in-unreal-engine))
 - Hierarchical Instanced Static Mesh (HISM): copies with LOD
 - Landscape edit layers: non-destructive terrain
 - Water plugin: ocean, lakes, rivers
@@ -85,9 +94,12 @@ Engine prices: Unity Personal is free below $200,000 of revenue and funding over
 - Quartz: audio locked to the tempo
 - UMG / CommonUI: interface
 - Data Assets: game data
+- Soft Object References: lightweight link to an asset, loaded only when needed
 - Blueprint / C++ split: foundation in C++, settings in Blueprint
 - Iris replication: next-generation networking
 - Unreal Insights: profiling
+- PSO precaching: shaders prepared in advance to avoid stutters; on by default, check in a packaged build of the game ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine))
+- Unreal Insights MCP: the AI starts and analyzes a performance trace (5.9, experimental) ([notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes))
 - Unreal MCP plugin: connects Claude to the editor (5.8, experimental)
 - Foliage Mode: paint vegetation
 - Modeling Mode: model inside the editor
@@ -121,6 +133,7 @@ Engine prices: Unity Personal is free below $200,000 of revenue and funding over
 - Dialogue Wave: line that depends on who is speaking
 - Chaos wheeled vehicle setup: car with wheels and engine
 - Mobile Previewer: mobile preview
+- Web Platform: Unreal game in the browser (5.9, experimental); C++ project required, no Nanite or Virtual Shadow Maps ([notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes))
 - Touch Interface Setup: virtual joystick
 - Safe Zone widget: avoids the edges
 
