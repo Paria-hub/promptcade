@@ -6,15 +6,24 @@ Goal: a developer who has never seen the project can install, understand and cha
 1. **Ask for the goal** only when it is unclear: getting ready for new devs, tidying up, or starting a new project.
 2. **Read little**: folder list, AI instructions, project map, build files. Open a code file only when a precise question needs it. If the user forbids reading the code again, obey and write `[to check]` where information is missing.
 3. **Look for what exists**: a document that already answers the question is completed or linked, not redone.
-4. **Fill in the grid** of "Quality levels": present, partial, missing. One proof per line (file name).
+4. **Fill in the grid** of "Quality levels": present, partial, missing, not checked. One proof per line (file name). "Missing" means searched for and not found: say where. "Not checked" means not looked at or impossible to know.
 5. **Suggest 3 actions at most**, from most to least useful, with the professional term and one simple sentence.
 6. **Act after approval**, one action at a time: documents first, then tools, moving code last.
 7. **Prove it**: build and test before and after. Say what was not tested.
 
+What each request must deliver, and where to stop:
+
+| Request | Deliver | Stopping point |
+|---|---|---|
+| `architecture` alone or `audit` | ranked risks, proof, 3 actions at most | read only: run no script, write nothing, no creative prompt |
+| `docs` | useful documents already there, a single minimal change | wait for approval of the file and the change; keep valid links |
+| `makefile` | existing commands, prerequisites, possible targets per platform | wait for approval before writing, then test in series and in parallel |
+| a folder, such as `Source/Combat` | its role, its entry points, the dependencies observed | stay inside this folder; report links that cannot be checked |
+
 Forbidden: rewriting everything at once, mixing tidying and a new feature in one commit, inventing an architecture the code does not have, adding a layer "just in case".
 
 ## Quality levels
-Finish one level before the next. A small solo game ready to be shared stops at level 2.
+Finish one level before the next. If a piece of level 1 is missing, write "level 1 not reached"; if too many points are not checked, write "undetermined". A small solo game ready to be shared stops at level 2.
 
 | Level | What it needs | Why |
 |---|---|---|
@@ -51,7 +60,7 @@ Terms already explained elsewhere (data-driven design, event bus, single respons
 - editor and dev code isolation: work tools do not ship in the final game
 - YAGNI: do not build what nobody needs today
 
-Suggested layers, each one only knows those below:
+Suggested layers, each one only knows those below. This is a possible goal, not a description of the project: never copy them into an audit or a diagram without proof.
 
 ```
 Interface (menus, HUD)      listens to the game, decides nothing
@@ -85,7 +94,8 @@ Rules from the Epic standard, to check in any Unreal project:
 - public first: the public part at the top, private at the bottom
 - TObjectPtr: for an object pointer kept in a `UPROPERTY`; plain pointer inside functions
 - const correctness: `const` wherever nothing changes
-- override and final: always written on a replaced virtual function
+- virtual and override: both words are written on an overridden virtual function
+- final: only to forbid child classes from overriding the function; used everywhere, it breaks their build
 - explicit types: `auto` only for a lambda, an iterator that is too long or a template
 - always braces: braces even for a single line
 - out parameter prefix: `Out` before a parameter the function fills in

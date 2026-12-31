@@ -30,7 +30,7 @@ Les commandes et les niveaux marchent en français et en anglais, avec le même 
 | `normal` | `normal` | | | |
 
 - `studio` n'est une commande que suivi d'une fonction du jeu à créer. « studio photo abandonné » est une idée de lieu.
-- `architecture` n'est une commande que seul ou suivi d'un mot sur le code ou les fichiers (`audit`, `docs`, `makefile`, nom d'un dossier). « architecture gothique » est une idée de décor.
+- `architecture` n'est une commande que seul ou suivi d'un mot sur le code ou les fichiers (`audit`, `docs`, `makefile`, nom d'un dossier). « architecture gothique » et « gothic architecture » sont des idées de décor : pas d'audit.
 - Seul le début de la demande compte. Si le mot fait partie de l'idée, ce n'est ni une commande ni un niveau : « light my cave with torches » parle de lumière.
 - Quand l'utilisateur écrit en anglais, donne aussi en anglais le nom du niveau, les titres du prompt et les commandes que tu proposes.
 
@@ -57,7 +57,9 @@ Les mots-clés restent toujours en anglais. Leurs explications existent en fran�
 
 Si le fichier `${CLAUDE_SKILL_DIR}/preferences.md` existe, lis-le en premier : ses choix passent avant les réglages par défaut. Il reste sur l'ordinateur et ne va jamais sur GitHub. S'il n'existe pas, continue sans en parler.
 
-## Cerveau : toujours commencer ici
+## Cerveau : commencer ici, sauf commande
+
+Une commande explicite passe en premier : suis sa section, sans chercher d'abord dans le lexique. Pour `architecture`, va directement au cas « Architecture » plus bas. Pour toute autre demande, commence ici.
 
 L'utilisateur parle avec des mots simples et ne connaît pas les termes pros. C'est à toi de les trouver.
 
@@ -130,6 +132,7 @@ Si la demande commence par `projet`, `aide`, `categorie`, `suite`, `lot`, `valid
 
 - Dans un projet de jeu, cherche `PROMPTCADE.md` à la racine et lis-le avant tout. Il donne le style, le moteur, les réglages et les décisions déjà validés.
 - S'il n'existe pas, propose de le créer avec le modèle de 20. Ne le crée qu'après un oui, et ne redemande pas s'il refuse.
+- Avant chaque écriture, suis le contrôle Git de 20 (« Quand l'écrire ») : le fichier ne doit pas partir avec le dépôt du jeu.
 - Mets-le à jour seulement avec ce que l'utilisateur a décidé ou validé, et dis en une ligne ce que tu as noté.
 - Hors d'un projet, ne crée aucune mémoire.
 
@@ -274,7 +277,7 @@ Règles :
 
 **Véhicule** : lis 12. Premier prompt : un cube qui roule bien, réglages en haut du fichier. Le modèle, les sons et les dégâts viennent ensuite.
 
-**Architecture, code lisible, documentation ou arrivée d'autres devs** : lis « Méthode » et « Niveaux de qualité » de 22, puis seulement la section utile ; prends dans 23 le seul modèle nécessaire. Audit en lecture seule d'abord, sans relire tout le code. Explique chaque terme pro en une phrase. Ne crée un fichier, n'installe un outil et ne déplace du code qu'après un oui.
+**Architecture, code lisible, documentation ou arrivée d'autres devs** : lis « Méthode » et « Niveaux de qualité » de 22, puis seulement la section utile ; prends dans 23 le seul modèle nécessaire. Respecte le point d'arrêt de chaque demande, donné dans « Méthode ». Audit en lecture seule d'abord, sans relire tout le code ni lancer de script ; ensuite arrête-toi, sans niveau de prompt, sans mots-clés et sans prompt créatif. Explique chaque terme pro en une phrase. Ne crée un fichier, n'installe un outil et ne déplace du code qu'après un oui.
 
 **Production, tests ou sortie** : lis la section utile de 16. Propose la prochaine étape la plus petite qui donne quelque chose de jouable.
 

@@ -20,7 +20,7 @@ CONTEXTE : Unity [version], [URP ou HDRP]. Le joueur et l'ennemi existent dans [
 TECHNIQUE :
 - Swept collision detection : Physics.SphereCast le long de la lame, active seulement pendant les active frames, avec Animation Event.
 - Hit stop : 70 ms, en ralentissant l'Animator des deux persos, pas tout le jeu.
-- Trauma-based camera shake : Cinemachine Impulse, 0,15 s qui décroît.
+- Trauma-based camera shake : Cinemachine Impulse, 0,15 s qui décroît, force réglable de 0 à 100 % dans les options.
 - Slash trail : Trail Renderer de 0,12 s, pendant l'attaque seulement.
 - Hit sparks : 12 particules orientées selon la normale de l'impact, en object pooling.
 - Hit reaction : direction selon le sens du coup.
@@ -28,7 +28,7 @@ TECHNIQUE :
 - Input buffering : 120 ms pour enchaîner.
 CONTRAINTES : 60 images par seconde avec 10 ennemis, réglages regroupés dans un ScriptableObject. Uniquement des outils et assets gratuits, licence vérifiée.
 Vérifie la version des packages avant de coder. Lance la scène, regarde une capture au moment de l'impact, corrige.
-FINI QUAND : un coup ne touche qu'une fois par attaque ; les 4 retours arrivent ensemble ; aucun coup ne traverse à vitesse rapide ; aucune erreur dans la console.
+FINI QUAND : un coup ne touche qu'une fois par attaque ; les 4 retours arrivent ensemble ; aucun coup ne traverse à vitesse rapide ; à 0 % de secousse, la caméra reste fixe et l'impact reste lisible ; aucune erreur dans la console.
 ```
 
 ## Fort : combat au sabre (Roblox)
@@ -56,11 +56,11 @@ TECHNIQUE :
 - VFX timing : flash de 0,05 s, boule de feu de 0,4 s, fumée de 3 s.
 - Shockwave ring avec screen-space distortion, 0,3 s.
 - Flipbook texture pour le feu et la fumée, embers en GPU particles.
-- Camera Shake asset selon la distance.
+- Camera Shake asset selon la distance, force réglable de 0 à 100 % dans les options.
 - Impulse force sur les objets proches, 30 débris au maximum, recyclés.
 - Sound Attenuation asset, grave de près, étouffé de loin.
 CONTRAINTES : effect scalability tiers en 3 niveaux, coût mesuré avec Unreal Insights. Uniquement des outils et assets gratuits, licence vérifiée.
-FINI QUAND : on distingue les 3 temps ; la fumée ne cache pas l'ennemi plus de 1 s ; 3 explosions à la fois restent fluides.
+FINI QUAND : on distingue les 3 temps ; la fumée ne cache pas l'ennemi plus de 1 s ; 3 explosions à la fois restent fluides ; à 0 % de secousse, la caméra reste fixe et l'explosion reste lisible.
 ```
 
 ## Fort : objet pour le jeu (Blender MCP)

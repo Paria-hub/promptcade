@@ -31,6 +31,8 @@ Logiciels, versions exactes : [moteur], [compilateur], [Git LFS], [autres]
 ````
 
 ## Modèle de ARCHITECTURE.md
+Dans le schéma, une flèche = une dépendance vue dans le projet : `*.Build.cs` pour Unreal, `.asmdef` pour Unity, includes ou imports ailleurs. Ne dessiner ni couche ni flèche supposée. Sans preuve, retirer le schéma et écrire `[à vérifier]`.
+
 ````markdown
 # Architecture
 
@@ -39,10 +41,7 @@ Logiciels, versions exactes : [moteur], [compilateur], [Git LFS], [autres]
 
 ```mermaid
 flowchart TD
-  Interface --> Jeu
-  Jeu --> Monde
-  Jeu --> Noyau
-  Monde --> Noyau
+  A["[module A]"] -->|"[fichier qui le prouve]"| B["[module B]"]
 ```
 
 ## Carte du code
@@ -111,6 +110,11 @@ Date : [date] · État : [proposée, acceptée, remplacée par 000X]
 ## Modèle de Makefile
 À la racine. Remplacer les chemins entre crochets par les scripts du projet, en chemins relatifs. Garder les tabulations.
 
+- Écrire seulement les cibles dont la commande existe dans le projet ; retirer les autres de `.PHONY`, de `help` et de `check`.
+- PowerShell et Ruff sont des exemples : ne les garder que si le projet les utilise déjà.
+- `test: build` fait attendre la compilation. L'enlever seulement si les tests n'utilisent pas le résultat compilé ; dans ce cas, écrire `check: lint build test`.
+- Après accord et écriture, essayer `make check`, puis `make -j3 check` en partant d'un dossier sans résultat compilé.
+
 ```make
 # Raccourcis du projet. Les vrais scripts restent utilisables sans make.
 PS := powershell -NoProfile -ExecutionPolicy Bypass -File
@@ -128,13 +132,13 @@ help:
 build:
 	$(PS) [Tools/build.ps1]
 
-test:
+test: build
 	$(PS) [Tools/test.ps1]
 
 lint:
 	ruff check [Tools]
 
-check: lint build test
+check: lint test
 ```
 
 ## Modèle de réglages de format
@@ -195,9 +199,10 @@ select = ["E", "F", "I", "B"]
 ## Modèle de rapport d'audit
 Une page au maximum :
 ```
-NIVEAU ACTUEL : [1 à 4] · NIVEAU VISÉ : [1 à 4]
-DÉJÀ BIEN : [3 points, avec le fichier]
-MANQUE : [pièce] · [terme pro expliqué] · [preuve]
+POUR CHANGER UNE RÈGLE DU JEU : où intervenir [fichier] · qui relit [personne ou rôle, à confirmer] · comment vérifier [essai et résultat attendu]
+NIVEAU ACTUEL : [1 à 4, « niveau 1 non atteint » ou « indéterminé »] · NIVEAU VISÉ : [1 à 4]
+DÉJÀ BIEN : [jusqu'à 3 points, avec le fichier]
+MANQUE : [pièce] · [terme pro expliqué] · [où on a cherché]
 À FAIRE : 1) … 2) … 3) …
-PAS VÉRIFIÉ : …
+PAS VÉRIFIÉ : [point] · [pourquoi]
 ```

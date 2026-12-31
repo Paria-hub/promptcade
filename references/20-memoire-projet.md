@@ -16,6 +16,13 @@ Au début de chaque demande faite dans un projet : si le fichier existe, le lire
 - Un essai raté : noter la cause dans « À éviter ».
 - Garder moins de 120 lignes : résumer les vieilles lignes.
 
+Avant chaque écriture, si le projet est dans Git, vérifier que la mémoire reste sur l'ordinateur :
+1. `git ls-files -- PROMPTCADE.md` : si le fichier sort, Git le suit déjà. Prévenir et demander quoi faire, sans rien changer seul.
+2. Sinon, `git check-ignore -v PROMPTCADE.md` : si une règle sort, il est déjà exclu.
+3. Sinon, proposer d'ajouter `PROMPTCADE.md` au fichier donné par `git rev-parse --git-path info/exclude` (en général `.git/info/exclude`). Après le oui, l'ajouter sans toucher aux autres lignes, puis refaire l'étape 2.
+
+Cette exclusion ne vaut que pour ce dossier : la refaire dans chaque nouveau clone. Si l'utilisateur la refuse, dire que le fichier peut partir au prochain commit et demander s'il faut quand même l'écrire.
+
 ## Ne jamais y mettre
 Mot de passe, clé, adresse, information personnelle, supposition non validée, texte entier déjà présent dans un autre fichier du projet. Mettre un lien à la place.
 

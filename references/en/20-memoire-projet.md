@@ -16,6 +16,13 @@ At the start of every request made inside a project: if the file exists, read it
 - A failed attempt: note the cause under "To avoid".
 - Keep it under 120 lines: summarize old lines.
 
+Before each write, if the project is in Git, check that the memory stays on the computer:
+1. `git ls-files -- PROMPTCADE.md`: if the file is listed, Git already tracks it. Warn the user and ask what to do, without changing anything alone.
+2. Otherwise, `git check-ignore -v PROMPTCADE.md`: if a rule is shown, it is already excluded.
+3. Otherwise, offer to add `PROMPTCADE.md` to the file given by `git rev-parse --git-path info/exclude` (usually `.git/info/exclude`). After a yes, add it without touching the other lines, then repeat step 2.
+
+This exclusion only applies to this folder: redo it in every new clone. If the user refuses it, say that the file may leave with the next commit and ask whether to write it anyway.
+
 ## Never put in it
 Passwords, keys, addresses, personal information, unapproved assumptions, or whole texts already present in another project file. Put a link instead.
 
