@@ -519,6 +519,15 @@ Claude pilote Blender. Toujours inspecter la scène, agir par petits pas, puis r
 ⚠ Payant, à ne jamais lancer : rig par Tripo ou Meshy, génération d'images, de vidéos et rendu cloud. La génération 3D peut aussi coûter des crédits.
 Mode gratuit : rig avec `provider="blender"`, rendu en local, objets Poly Haven et Poly Pizza.
 
+### Recette : feuille de design → perso 3D low poly
+Pas encore testée. Règle à chaque étape : « Montre-moi une capture et attends mon accord. »
+
+1. Grille : « Place mes vues de face, profil et dos en images de référence, à la même échelle, pieds au sol. Ne modélise rien encore. »
+2. Mesures : « Relève sur la feuille la hauteur totale et les proportions (tête, torse, bras, jambes). Montre-moi le tableau avant de continuer. »
+3. Assemblage : « Modélise pièce par pièce en low poly, une moitié avec Mirror. Compare à la face et au profil, puis assemble. »
+4. Ombrage : « Passe en flat shading, avec peu de matériaux aux couleurs de la feuille. »
+5. Projection : « Projette les détails du dessin (visage, motifs) sur le modèle, vue par vue. Vérifie les côtés et signale les étirements. »
+
 ## Godot
 - Forward+ / Mobile / Compatibility renderers : choix du rendu
 - SDFGI : lumière indirecte de grand monde

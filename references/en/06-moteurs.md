@@ -519,6 +519,15 @@ Claude drives Blender. Always inspect the scene, act in small steps, then look a
 ⚠ Paid, never start these: rigging with Tripo or Meshy, image generation, video generation and cloud rendering. 3D generation can also cost credits.
 Free mode: rig with `provider="blender"`, local rendering, Poly Haven and Poly Pizza objects.
 
+### Recipe: design sheet → low poly 3D character
+Not tested yet. Rule at every step: "Show me a screenshot and wait for my approval."
+
+1. Grid: "Place my front, side and back views as reference images, at the same scale, feet on the ground. Do not model anything yet."
+2. Measure: "Read the total height and the proportions (head, torso, arms, legs) from the sheet. Show me the table before going on."
+3. Join: "Model piece by piece in low poly, one half with Mirror. Compare with the front and side views, then join."
+4. Shade: "Switch to flat shading, with few materials in the colors of the sheet."
+5. Project: "Project the drawn details (face, patterns) onto the model, view by view. Check the sides and report any stretching."
+
 ## Godot
 - Forward+ / Mobile / Compatibility renderers: choice of renderer
 - SDFGI: indirect light for large worlds
