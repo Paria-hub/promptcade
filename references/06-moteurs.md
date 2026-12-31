@@ -5,12 +5,13 @@ N'utiliser QUE la section du moteur choisi. Les statuts bougent : vérifier la d
 Prix des moteurs : Unity Personal est gratuit sous 200 000 $ de revenus et fonds sur 12 mois. Unreal est gratuit pour un jeu jusqu’à 1 million $ de revenus, puis 5 %. Roblox Studio, three.js et Godot sont gratuits.
 
 ## Unreal Engine
-Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production. Substrate et PCG le sont depuis 5.7. Mesh Terrain et ombrage NPR de Substrate : expérimentaux.
+Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production. Substrate et PCG le sont depuis 5.7. Mesh Terrain et ombrage NPR de Substrate : expérimentaux. Dernière version : 5.9 (10 décembre 2026).
 
 - Lumen : lumière indirecte et reflets dynamiques
 - Lumen Lite : version allégée (5.8)
 - Nanite : géométrie ultra détaillée
 - Nanite Foliage : végétation dense animée (expérimental en 5.7)
+- Gaussian Splats import : lieu réel scanné, fichiers PLY ou SPZ (5.9, expérimental) ; plutôt pour un décor lointain ou une référence ([notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes))
 - MegaLights : très nombreuses lumières avec ombres
 - Virtual Shadow Maps : ombres haute définition
 - Temporal Super Resolution (TSR) : upscaling intégré
@@ -23,6 +24,7 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - Runtime Virtual Texturing : fond les objets dans le terrain
 - Sky Atmosphere : ciel physique
 - Exponential Height Fog : brouillard
+- Local Fog Volume : nappe de brume placée à un endroit précis, plus légère que le brouillard volumétrique ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/local-fog-volumes-in-unreal-engine))
 - Post Process Volume : réglages d'image par zone
 - Niagara : effets et particules
 - Niagara modules : briques d'un effet
@@ -31,12 +33,16 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - Niagara Ribbon Renderer : rubans et traînées
 - Niagara Fluids : feu, fumée, eau simulés
 - Chaos Physics : moteur physique
+- Tick Physics Async : physique à pas fixe sur son propre thread, pour des suspensions stables (expérimental) ([réglages](https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-settings-in-the-unreal-engine-project-settings))
+- Physics Sub-Stepping : plusieurs petits pas de physique par image, plus stable mais plus coûteux ; ne pas combiner avec Tick Physics Async ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-sub-stepping-in-unreal-engine))
 - Chaos Destruction / Geometry Collection : décor cassable
 - Chaos Cloth : tissu
 - Chaos Vehicles : véhicules
+- Chaos Modular Vehicles : véhicule en morceaux, qu'on peut ajouter ou perdre en jeu ; plugin séparé de Chaos Vehicles ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/chaos-modular-vehicles-overview))
 - Groom hair : cheveux et fourrure
 - MetaHuman Creator : humains réalistes
 - MetaHuman Animator : visage capturé depuis une vidéo
+- MetaHuman Collections : foules de MetaHumans, des centaines à des milliers selon la machine (5.8, expérimental) ([annonce](https://www.unrealengine.com/en-US/news/unreal-engine-5-8-is-now-available))
 - Mesh to MetaHuman : convertir un visage
 - Mutable : personnages personnalisables
 - Control Rig Physics : physique dans le rig (bêta en 5.8)
@@ -68,8 +74,11 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - PCG Framework : génération de décors
 - Procedural Vegetation Editor : création d'arbres
 - World Partition : grand monde en cellules
+- Fast Geometry Streaming : décor fixe chargé plus vite avec World Partition (expérimental) ; tester sur une copie, seulement sur du décor sans logique de jeu ([guide](https://dev.epicgames.com/community/learning/knowledge-base/zqzP/unreal-engine-fast-geometry-streaming-guide))
 - Data Layers : versions d'un même lieu
+- Large World Coordinates : positions en double précision pour les très grandes cartes ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/large-world-coordinates-in-unreal-engine-5))
 - Level Instances : morceaux de niveau réutilisables
+- Packed Level Blueprint : immeuble ou bloc de décor fixe regroupé en un seul objet optimisé, à répéter dans la ville ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/level-instancing-in-unreal-engine))
 - Hierarchical Instanced Static Mesh (HISM) : copies avec LOD
 - Landscape edit layers : terrain non destructif
 - Water plugin : océan, lacs, rivières
@@ -85,9 +94,12 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - Quartz : audio calé au tempo
 - UMG / CommonUI : interface
 - Data Assets : données de jeu
+- Soft Object References : lien léger vers un asset, chargé seulement quand il sert
 - Blueprint / C++ split : base en C++, réglages en Blueprint
 - Iris replication : réseau nouvelle génération
 - Unreal Insights : profilage
+- PSO precaching : shaders préparés à l'avance contre les saccades ; actif par défaut, vérifier dans une version compilée du jeu ([doc](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine))
+- Unreal Insights MCP : l'IA lance et analyse une mesure de performance (5.9, expérimental) ([notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes))
 - Unreal MCP plugin : relie Claude à l'éditeur (5.8, expérimental)
 - Foliage Mode : peindre la végétation
 - Modeling Mode : modeler dans l'éditeur
@@ -121,6 +133,7 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - Dialogue Wave : réplique selon qui parle
 - Chaos wheeled vehicle setup : voiture avec roues et moteur
 - Mobile Previewer : aperçu mobile
+- Web Platform : jeu Unreal dans le navigateur (5.9, expérimental) ; projet C++ obligatoire, sans Nanite ni Virtual Shadow Maps ([notes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes))
 - Touch Interface Setup : joystick virtuel
 - Safe Zone widget : évite les bords
 

@@ -250,6 +250,7 @@ Certains de ces projets Unity sont anciens : vérifier la version et le pipeline
 | [Steve's UE Helpers](https://github.com/sinbad/StevesUEHelpers) | Aides d'interface et de jeu | MIT | Licence |
 | [Unreal ImGui](https://github.com/sinbad/UnrealImGui) | Outils de test à l'écran | MIT | Licence |
 | [Mountea Dialogue](https://github.com/Mountea-Framework/MounteaDialogueSystem) | Dialogues, autre choix que SUDS | MPL 2.0 | Licence |
+| [Cesium for Unreal](https://github.com/CesiumGS/cesium-unreal) | Vraies villes et vrai relief en 3D ; les données (Cesium ion, Google) ont leurs propres conditions et parfois un prix | Apache 2.0 (plugin seulement) | Licence, plus celui des données |
 
 ## Encore plus par logiciel : Roblox
 | Outil | Usage | Licence | Crédit |
