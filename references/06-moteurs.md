@@ -378,6 +378,7 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - IndexedDB saves : sauvegarde locale
 - Progressive Web App : jeu installable
 - code splitting : premier chargement réduit
+- tree shaking : code jamais utilisé retiré du build web ; importer seulement les fonctions utiles
 - no external assets : tout généré par code
 - Spector.js / stats-gl : profilage web
 - drei helpers : aides prêtes pour React Three Fiber
