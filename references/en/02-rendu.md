@@ -237,12 +237,14 @@ Valid in every engine. Engine-specific names are in `06-moteurs.md`.
 - GPU instancing: one command for thousands of copies
 - level of detail (LOD): simplified models far away
 - hierarchical LOD: groups of objects merged far away
+- building impostors: distant buildings replaced by images; keep the real models up close
 - frustum culling: ignores what is outside the camera
 - occlusion culling: ignores what is hidden
 - distance culling: drops small distant objects
 - texture streaming: loads textures according to distance
 - texture compression (BC7 / ASTC / KTX2): less memory
 - mipmaps: reduced versions, less shimmering
+- mesh quantization: positions and UVs stored with less precision, lighter models; pushed too far, it distorts them
 - overdraw reduction: avoid stacking transparent layers
 - texture atlas: several textures in one
 - object pooling: reuse instead of creating / destroying
