@@ -196,6 +196,36 @@ select = ["E", "F", "I", "B"]
 | [shortcut taken] | [file] | [real trouble] | [trigger] |
 ```
 
+## CHANGELOG.md template
+At the root. [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) format, newest first.
+
+```markdown
+# Changelog
+
+## [Unreleased]
+### Added
+- [new feature]
+
+### Changed
+- [change to existing behavior]
+
+### Deprecated
+- [soon-to-be-removed feature]
+
+### Removed
+- [removed feature]
+
+### Fixed
+- [bug fix]
+
+### Security
+- [security fix, without exploitable details]
+
+## [0.1.0] - YYYY-MM-DD
+### Added
+- [first playable version]
+```
+
 ## Audit report template
 One page at most:
 ```

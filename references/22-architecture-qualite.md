@@ -39,6 +39,7 @@ Un document répond à une question. Pas de même information à deux endroits :
 - ARCHITECTURE.md : carte du code en une ou deux pages, seulement ce qui change rarement
 - CONVENTIONS.md : noms, dossiers, style de code
 - CONTRIBUTING.md : comment proposer un changement
+- CHANGELOG.md : changements notables par version, du plus récent au plus ancien (Keep a Changelog)
 - ADR (architecture decision record) : une décision, son contexte, ses conséquences ; on ne l'efface pas, on la remplace
 - GLOSSARY : mots propres au jeu, avec leur nom dans le code
 - C4 model : dessiner le système par zooms successifs, du plus large au plus précis
@@ -74,7 +75,7 @@ Noyau (réglages, sauvegarde, outils communs)
 - intention-revealing names : le nom dit à quoi ça sert
 - small functions : une fonction, une tâche
 - early return : sortir tôt pour éviter les conditions emboîtées
-- comments explain why : le commentaire dit pourquoi, le code dit quoi
+- comments explain why : le commentaire dit pourquoi, le code dit quoi ; pas de code commenté ; un `TODO` indique le contexte ou le déclencheur
 - dead code removal : le code inutile s'enlève, Git le garde
 - consistent language : une seule langue pour le code ; l'anglais aide si d'autres devs viennent
 - line length limit : 120 caractères environ, pour lire sans défiler
@@ -180,4 +181,6 @@ Pour générer un schéma Mermaid uniquement à partir des vraies dépendances d
 [SemVer](https://semver.org/) ·
 [EditorConfig](https://editorconfig.org/) ·
 [pre-commit](https://pre-commit.com/) ·
-[Game Programming Patterns](https://gameprogrammingpatterns.com/)
+[Game Programming Patterns](https://gameprogrammingpatterns.com/) ·
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) ·
+[Commentaires de code](https://stackoverflow.blog/2021/12/23/best-practices-for-writing-code-comments/)
