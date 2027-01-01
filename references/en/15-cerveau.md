@@ -167,6 +167,7 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | A chase | 12 › Traffic and pursuit; 02 › More camera; 07 › Racing and vehicles | speed camera |
 | A mobile game | 13 › Controls; 13 › Screen; 13 › Performance | test on a real phone |
 | A Roblox game | 06 › Roblox; 07 › Roblox experiences; 13 › Controls | the server decides, touch |
+| A nanos world server or game mode, Lua | 06 › Nanos world ; 18 › Security | server decides, packages |
 | An online game | 18 › Choosing the model; 18 › Synchronizing; 04 › Multiplayer | plan from the start, server cost |
 | Online combat | 18 › Networked combat; 18 › Security; 04 › Combat | test with 100 ms of delay |
 | Playing with friends | 18 › Matches and social; 18 › Connection | code to join, a player leaving |
@@ -250,6 +251,7 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | Quests | 11 › Quests |
 | Reflections | 02 › Reflections and transparency |
 | Roblox | 06 › Roblox |
+| Nanos world, Lua | 06 › Nanos world |
 | Shaders | 02 › Shaders; 02 › Useful shaders |
 | Shadows | 02 › Shadows and occlusion |
 | Skeleton | 03 › Rig; 03 › Equivalents by software |

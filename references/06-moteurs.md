@@ -603,6 +603,33 @@ Pas encore testée. Règle à chaque étape : « Montre-moi une capture et atten
 - ResourceSaver : enregistrer des données
 - Export templates : versions PC, web et mobile
 
+## Nanos world (Lua)
+Bac à sable multijoueur sur Unreal Engine 5, scripts en Lua 5.4. Relevé : janvier 2027 (doc a1.177). D'après la doc, le jeu est en test fermé (inscription à l'alpha) et son prix n'est indiqué sur aucune page lue : vérifier avant de promettre du gratuit. Le serveur dédié se télécharge sur Steam ou avec SteamCMD. Doc : https://docs.nanos-world.com
+
+- Package : un dossier dans `Packages/` du serveur (minuscules, chiffres, tirets) avec `Package.toml`, `Server/Index.lua`, `Client/Index.lua`, `Shared/Index.lua`. Types : `script`, `game-mode` (un seul chargé), `map`, `loading-screen`, `c-module`
+- Charger : `Config.toml`, section `[game]` (`map`, `game_mode`, `packages`). Recharger : commande console `package reload <nom>`. Créer un package : serveur lancé avec `--cli add package <nom>`. Port 7777
+- Code : `Package.Require("fichier.lua")`, `Package.Export` pour partager entre packages (chaque package a son propre environnement Lua). `io` et une partie de `os` sont désactivés
+- Réseau : le serveur décide. `Events.CallRemote`, `Events.BroadcastRemote`, `Events.SubscribeRemote` (distant) ; `Events.Call`, `Events.Subscribe` (même côté) ; `SetValue(clé, valeur, true)` pour synchroniser. Ne jamais croire le client : vérifier type, distance, droit et délai
+- Classes : `Character`, `Weapon`, `Melee`, `Grenade`, `Prop`, `StaticMesh`, `VehicleWheeled`, `VehicleWater`, `Trigger`, `Light`, `Particle` côté monde ; `Sound`, `Canvas`, `WebUI`, `Widget` côté client seulement
+- Services : `Input`, `Timer`, `Trace` (client), `Navigation` (client, demande un NavMesh), `Sky`, `PostProcess`, `Viewport`, `Database` (serveur), `Package.SetPersistentData` (petites données)
+- Assets : références `pack::Nom` (ex. `nanos-world::SK_Male`). Assets perso : ADK sur Unreal 5.7, puis cuisson
+
+Équivalences (les tableaux des autres fichiers n'ont pas de colonne nanos world) :
+
+| Besoin | Nanos world |
+|---|---|
+| Déplacement | `Character` : `SetSpeedMultiplier`, `SetGaitMode`, `SetStanceMode` |
+| Animation et ragdoll | `PlayAnimation`, `SetRagdollMode` |
+| Caméra | `SetCameraMode`, `SetViewMode`, `SetFOVMultiplier` |
+| Zone de coup | `Trigger` (`BeginOverlap`), `Trace.LineSingle` |
+| Dégâts | `ApplyDamage`, côté serveur |
+| Interface | `WebUI` (HTML et CSS), `Canvas`, `Widget` |
+| Particules et son | `Particle` (Cascade, Niagara), `Sound` (`.ogg` possible) |
+| Lumière et ciel | `Light`, `Sky.SetTimeOfDay`, `PostProcess` |
+| Véhicule | `VehicleWheeled` : `SetEngineSetup`, `SetSteeringSetup`, `SetWheel` |
+| IA | `Navigation.FindPathToLocation` (le guide IA de la doc est à lire avant) |
+| Sauvegarde | `Database` (SQLite, MySQL, PostgreSQL), données persistantes |
+
 ## Équivalences Godot et Web
 
 Pour Unity, Unreal, Blender et Roblox, voir le tableau de chaque fichier. Godot est gratuit, sans part sur les ventes.

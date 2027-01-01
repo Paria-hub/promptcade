@@ -10,7 +10,7 @@
 | **🇬🇧 English** | [🇫🇷 Français](README.fr.md) |
 |:-:|:-:|
 
-**Describe your game idea in plain words. Promptcade finds the right technical terms and writes the prompt.** It is a Claude Code skill that covers the whole journey, from idea to release, with Unity, Unreal, Blender, Blender MCP, Roblox, the web or Godot.
+**Describe your game idea in plain words. Promptcade finds the right technical terms and writes the prompt.** It is a Claude Code skill that covers the whole journey, from idea to release, with Unity, Unreal, Blender, Blender MCP, Roblox, the web, Godot or nanos world (Lua).
 
 **Status**: PRE ALPHA TEST · **Dependencies**: none · **License**: MIT
 
