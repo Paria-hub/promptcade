@@ -62,6 +62,7 @@ Runs locally with Python, a good graphics card is recommended. The result is a r
 | [KayKit Skeletons](https://kaylousberg.itch.io/kaykit-skeletons) | Skeleton enemies | CC0 | No |
 | [UnityJigglePhysics](https://github.com/naelstrof/UnityJigglePhysics) | Bouncing hair and accessories, Unity | MIT | License |
 | [SPCRJointDynamics](https://github.com/SPARK-inc/SPCRJointDynamics) | Capes, skirts, hair, Unity | MIT | License |
+| [KawaiiPhysics](https://github.com/pafuhana1213/KawaiiPhysics) | Hair, skirts, accessories, Unreal 5.3 to 5.9 | MIT | License |
 
 ## Weapons
 | Resource | Content | License | Credit |
