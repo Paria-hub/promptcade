@@ -57,6 +57,7 @@ Engine prices: Unity Personal is free below $200,000 of revenue and funding over
 - Physics Asset Editor: tune the limp body
 - Retarget Pose: align two skeletons
 - AnimDynamics: light physics for accessories
+- KawaiiPhysics: free plugin (GitHub), swaying hair and skirts; a Blueprint-only project may fail to package, convert it to C++
 - Two Bone IK node: hand or foot toward a target
 - Animation Montage: attacks and actions
 - Pose Search: the motion matching plugin

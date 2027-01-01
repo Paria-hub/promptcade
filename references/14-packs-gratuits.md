@@ -62,6 +62,7 @@ Tourne en local avec Python, une bonne carte graphique est conseillée. Le résu
 | [KayKit Skeletons](https://kaylousberg.itch.io/kaykit-skeletons) | Ennemis squelettes | CC0 | Non |
 | [UnityJigglePhysics](https://github.com/naelstrof/UnityJigglePhysics) | Rebond de cheveux et accessoires, Unity | MIT | Licence |
 | [SPCRJointDynamics](https://github.com/SPARK-inc/SPCRJointDynamics) | Capes, jupes, cheveux, Unity | MIT | Licence |
+| [KawaiiPhysics](https://github.com/pafuhana1213/KawaiiPhysics) | Cheveux, jupes, accessoires, Unreal 5.3 à 5.9 | MIT | Licence |
 
 ## Armes
 | Ressource | Contenu | Licence | Crédit |

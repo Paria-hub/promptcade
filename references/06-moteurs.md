@@ -57,6 +57,7 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - Physics Asset Editor : régler le corps mou
 - Retarget Pose : aligner deux squelettes
 - AnimDynamics : physique légère d'accessoires
+- KawaiiPhysics : plugin gratuit (GitHub), cheveux et jupes qui bougent ; un projet 100 % Blueprint peut échouer au packaging, le passer en C++
 - Two Bone IK node : main ou pied vers une cible
 - Animation Montage : attaques et actions
 - Pose Search : plugin du motion matching
