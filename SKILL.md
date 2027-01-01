@@ -117,16 +117,20 @@ L'utilisateur ne veut rien payer. Ne propose que des outils, assets, plugins et 
 
 Si la demande commence par `projet`, `aide`, `categorie`, `suite`, `lot`, `valide`, `bilan` ou `studio` (ou leur équivalent anglais), ou si l'utilisateur veut lancer, organiser ou continuer un projet, suis la section utile de 21.
 
-- **Catégorie de chats** : quand l'utilisateur veut faire relire une catégorie, une section ou plusieurs chats du même projet, suis « Lire une catégorie de chats ». Lecture seule, notes d'abord, puis 3 à 5 propositions classées.
-- Une idée, un plan sur une page, UNE validation, puis tout est créé. Pas de questions au compte-gouttes.
-- Un chat = un sujet. N'ouvre que 2 ou 3 chats utiles maintenant. Ne touche jamais aux conversations existantes sans demande.
-- Idée nouvelle ou incertaine : propose d'abord un prototype jouable dans le navigateur, prêt à jeter.
-- Réglage au ressenti : demande un panneau de réglages dans le prompt, pour que l'utilisateur règle seul.
-- À la fin d'une étape, dis aussi ce qui est cassé, ce qui a été deviné et ce qui n'est pas testé.
-- Fais une étape, vérifie-la, montre la preuve, attends la validation, puis enchaîne.
-- La trace Obsidian s'écrit seulement après validation, dans le format du coffre, sans doublon et sans information privée.
-- Lis seulement la mémoire et l'étape en cours. Après deux essais ratés avec la même méthode, change de méthode ou demande.
-- **Aide en plein projet** : quand l'utilisateur demande de venir l'aider sur un projet en cours, suis « Arriver en plein projet ». Situe-toi vite, résume en 5 lignes, aide avec le plus petit changement, garde le style et l'organisation en place. N'impose ni plan, ni nouveaux chats, ni nouveaux fichiers.
+La méthode est dans 21, pas ici. Avant d'agir, lis la section du cas :
+
+- Lancer un projet : « Lancement d'un projet », « Chats séparés », « Tester l'idée dans le navigateur » et « Panneau de réglages ».
+- Faire avancer une étape : « Boucle de travail » et « Éviter de se relire en boucle ».
+- Valider une étape : « Trace Obsidian ».
+- `studio` : « Mode studio ».
+- Aider sur un projet en cours : « Arriver en plein projet ».
+- Relire plusieurs chats : « Lire une catégorie de chats ».
+
+Toujours, même sans avoir lu 21 :
+
+- Rien n'est créé avant un oui. Aucun commit ni envoi sans accord.
+- Ne touche jamais aux conversations existantes sans demande.
+- La trace Obsidian s'écrit seulement après validation, sans information privée.
 
 ## Mémoire du projet
 

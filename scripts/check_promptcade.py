@@ -64,6 +64,18 @@ def check_links(root: Path, files: list[Path], errors: list[str]) -> int:
     return checked
 
 
+def ref_matches(heading: str, section: str, rest: str) -> bool:
+    """Does a brain reference point at this heading? All arguments are lowercase.
+
+    section is the text captured by REF_RE, which stops at a comma; rest is the whole
+    line from there, so that a title containing a comma can still be matched in full.
+    """
+    if rest.startswith(heading) and re.match(r"\s*([|;,.·)(]|$)", rest[len(heading):]):
+        return True
+    # A shorter reference is fine only before a trailing note: "(…)", ": …" or "/ …"
+    return section == heading or bool(re.match(re.escape(section) + r"\s*[(:/]", heading))
+
+
 def check_brain_refs(root: Path, ref_dir: Path, label: str, errors: list[str]) -> int:
     brain = ref_dir / "15-cerveau.md"
     if not brain.exists():
@@ -80,23 +92,18 @@ def check_brain_refs(root: Path, ref_dir: Path, label: str, errors: list[str]) -
         for m in REF_RE.finditer(line):
             num = m.group(1)
             sec = m.group(2).strip().rstrip(".").strip()
-            # Drop parenthetical hints or trailing slash sub-items
+            # Drop parenthetical hints
             sec_clean = sec.split(" (")[0].strip()
             checked += 1
             known = headings_by_num.get(num, set())
             if not known:
                 errors.append(f"BAD_REF_FILE {label} {brain.relative_to(root)}:{line_no} -> {num}")
                 continue
-            # Headings may contain commas, where REF_RE stops: also match the whole title.
             rest = line[m.start(2):].lower()
-            whole = any(rest.startswith(h) and re.match(r"\s*([|;,.·)(]|$)", rest[len(h):]) for h in known)
-            if not whole and sec_clean.lower() not in known:
-                # A shorter ref is fine only before a trailing note: "(…)", ": …" or "/ …"
-                note = re.compile(re.escape(sec_clean.lower()) + r"\s*[(:/]")
-                if not any(note.match(h) for h in known):
-                    errors.append(
-                        f"BAD_REF_HEADING {label} {brain.relative_to(root)}:{line_no} -> {num} › {sec_clean}"
-                    )
+            if not any(ref_matches(h, sec_clean.lower(), rest) for h in known):
+                errors.append(
+                    f"BAD_REF_HEADING {label} {brain.relative_to(root)}:{line_no} -> {num} › {sec_clean}"
+                )
     return checked
 
 

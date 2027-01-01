@@ -31,4 +31,5 @@ The templates have not been field tested yet. Run one in a real project, then op
 
 1. Create a branch: `feat/…`, `fix/…` or `docs/…`.
 2. Try your change in Claude Code: copy the folder to `~/.claude/skills/promptcade` and open a new session.
-3. Open a pull request that says what changes and how you tried it.
+3. If you changed a script, a reference or a Makefile template, run `python scripts/check_promptcade.py` and `python -m unittest discover -s tests`.
+4. Open a pull request that says what changes and how you tried it.
