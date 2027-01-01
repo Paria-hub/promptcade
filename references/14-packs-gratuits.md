@@ -312,6 +312,8 @@ Les images et vidéos faites avec ces outils t'appartiennent.
 | [netfox](https://github.com/foxssake/netfox) | Prédiction en réseau | MIT | Licence |
 | [Kenney Starter Kit 3D](https://github.com/KenneyNL/Starter-Kit-3D-Platformer) | Base de jeu de plateforme | MIT | Licence |
 | [Kenney Starter Kit Racing](https://github.com/KenneyNL/Starter-Kit-Racing) | Base de jeu de course | MIT | Licence |
+| [Loom](https://github.com/undecuple/loom) | Porter son propre dump PS3 vers Godot (outil externe) | MIT | Licence |
+| [Spindle](https://github.com/undecuple/spindle) | Lire ses propres données console, éditer dans Blender, exporter vers Godot (outil externe) | GPL-3.0 (outil) | Non (ne pas copier le code dans le jeu) |
 
 ## Encore plus par logiciel : Web
 | Outil | Usage | Licence | Crédit |
