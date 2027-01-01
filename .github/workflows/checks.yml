@@ -14,6 +14,47 @@ jobs:
           python-version: "3.12"
       - name: Run Promptcade consistency checks
         run: python scripts/check_promptcade.py .
+      - name: Test arch_graph.py on Unreal and Unity fixtures
+        run: |
+          python - <<'PY'
+          import json, subprocess, sys, tempfile
+          from pathlib import Path
+
+          with tempfile.TemporaryDirectory() as tmp:
+              t = Path(tmp)
+              # Unreal *.Build.cs fixture
+              ue = t / "ue"
+              (ue / "Source/Braise").mkdir(parents=True)
+              (ue / "Source/BraiseUI").mkdir(parents=True)
+              (ue / "Source/Braise/Braise.Build.cs").write_text(
+                  'PublicDependencyModuleNames.AddRange(new string[] { "Core", "Engine" });\n',
+                  encoding="utf-8",
+              )
+              (ue / "Source/BraiseUI/BraiseUI.Build.cs").write_text(
+                  'PrivateDependencyModuleNames.Add("Braise");\n// PublicDependencyModuleNames.Add("FakeCommented");\n',
+                  encoding="utf-8",
+              )
+              r = subprocess.run([sys.executable, "scripts/arch_graph.py", str(ue), "--internal-only", "--format", "json"],
+                                 capture_output=True, text=True, check=True)
+              data = json.loads(r.stdout)
+              assert data["edges"] == [{"from": "BraiseUI", "to": "Braise", "source": "Source/BraiseUI/BraiseUI.Build.cs"}], data
+
+              r2 = subprocess.run([sys.executable, "scripts/arch_graph.py", str(ue), "--internal-only"],
+                                  capture_output=True, text=True, check=True)
+              assert "BraiseUI --> Braise" in r2.stdout and "FakeCommented" not in r2.stdout, r2.stdout
+
+              # Unity *.asmdef fixture
+              un = t / "unity"
+              (un / "Assets/Core").mkdir(parents=True)
+              (un / "Assets/UI").mkdir(parents=True)
+              (un / "Assets/Core/Core.asmdef").write_text('{"name":"Game.Core","references":[]}', encoding="utf-8")
+              (un / "Assets/UI/UI.asmdef").write_text('{"name":"Game.UI","references":["Game.Core","GUID:1234"]}', encoding="utf-8")
+              r3 = subprocess.run([sys.executable, "scripts/arch_graph.py", str(un), "--internal-only"],
+                                  capture_output=True, text=True, check=True)
+              assert "Game_UI --> Game_Core" in r3.stdout and "GUID" not in r3.stdout, r3.stdout
+
+          print("arch_graph.py tests OK")
+          PY
       - name: Verify Makefile template under parallel make (-j3)
         run: |
           python - <<'PY'
