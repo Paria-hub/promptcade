@@ -166,6 +166,8 @@ Valable dans tous les moteurs. Les noms propres à un moteur sont dans `06-moteu
 - greybox / blockout : niveau en cubes avant le décor
 - snap grid metrics : tailles fixes pour tout raccorder
 - procedural modeling : modèles générés par règles
+- hard-surface modeling : modélisation mécanique précise (rivets, arêtes, panneaux)
+- parametric modeling : géométrie contrôlée par dimensions et paramètres
 - procedural instancing : copies placées par algorithme
 - spline-based placement : routes, clôtures, câbles sur courbe
 - kitbashing : assembler des morceaux existants

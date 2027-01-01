@@ -277,7 +277,7 @@ Règles :
 
 **Véhicule** : lis 12. Premier prompt : un cube qui roule bien, réglages en haut du fichier. Le modèle, les sons et les dégâts viennent ensuite.
 
-**Architecture, code lisible, documentation ou arrivée d'autres devs** : lis « Méthode » et « Niveaux de qualité » de 22, puis seulement la section utile ; prends dans 23 le seul modèle nécessaire. Respecte le point d'arrêt de chaque demande, donné dans « Méthode ». Audit en lecture seule d'abord, sans relire tout le code ni lancer de script ; ensuite arrête-toi, sans niveau de prompt, sans mots-clés et sans prompt créatif. Explique chaque terme pro en une phrase. Ne crée un fichier, n'installe un outil et ne déplace du code qu'après un oui.
+**Architecture, code lisible, documentation ou arrivée d'autres devs** : lis « Méthode » et « Niveaux de qualité » de 22 (script de schéma des dépendances : `${CLAUDE_SKILL_DIR}/scripts/arch_graph.py`), puis seulement la section utile ; prends dans 23 le seul modèle nécessaire. Respecte le point d'arrêt de chaque demande, donné dans « Méthode ». Audit en lecture seule d'abord, sans relire tout le code ni lancer de script ; ensuite arrête-toi, sans niveau de prompt, sans mots-clés et sans prompt créatif. Explique chaque terme pro en une phrase. Ne crée un fichier, n'installe un outil et ne déplace du code qu'après un oui.
 
 **Production, tests ou sortie** : lis la section utile de 16. Propose la prochaine étape la plus petite qui donne quelque chose de jouable.
 

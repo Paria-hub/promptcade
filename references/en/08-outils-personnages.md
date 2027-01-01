@@ -66,6 +66,7 @@ A GPL/AGPL license covers the TOOL. For exported models, read the tool's license
 | [Godot AI](https://github.com/hi-godot/godot-ai) | Godot | MIT | Community-made |
 | [Roblox Studio MCP](https://create.roblox.com/docs/studio/mcp) | Roblox | Built into Studio | Official. The old GitHub repository is archived |
 | Unreal MCP plugin | Unreal 5.8 | Included in the engine | Official, experimental |
+| [threejs-devtools-mcp](https://github.com/DmitriyGolub/threejs-devtools-mcp) | three.js / R3F | MIT | Community-made: inspects and edits live scenes, materials, shaders and perf in the browser |
 | [game-assets](https://github.com/Rare-Works/game-assets) | Search for free assets | MIT | Checks CC0 / CC-BY licenses |
 
 ## Free packs and lists

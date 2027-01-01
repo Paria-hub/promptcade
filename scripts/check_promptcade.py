@@ -6,8 +6,9 @@ Checks:
 1. Every numbered file in references/ has an exact counterpart in references/en/ (and vice versa).
 2. Level-2 (## ) heading counts match between every FR/EN pair.
 3. Relative Markdown links in README.md, README.fr.md, SKILL.md and references/**/*.md resolve.
-4. Numbered section references in 15-cerveau.md (FR & EN, e.g. "04 › Title") match an existing ## heading.
-5. The Makefile template in 23-modeles-architecture.md (FR & EN) keeps "test: build" and "check: lint test"
+4. Each section of a FR/EN pair has the same number of "- " lines.
+5. Numbered section references in 15-cerveau.md (FR & EN, e.g. "04 › Title") match an existing ## heading.
+6. The Makefile template in 23-modeles-architecture.md (FR & EN) keeps "test: build" and "check: lint test"
    with real tabs on recipe lines.
 """
 from __future__ import annotations
@@ -86,13 +87,38 @@ def check_brain_refs(root: Path, ref_dir: Path, label: str, errors: list[str]) -
             if not known:
                 errors.append(f"BAD_REF_FILE {label} {brain.relative_to(root)}:{line_no} -> {num}")
                 continue
-            if sec_clean.lower() not in known:
-                # Allow prefix match for headings with trailing notes
-                if not any(h.startswith(sec_clean.lower()) for h in known):
+            # Headings may contain commas, where REF_RE stops: also match the whole title.
+            rest = line[m.start(2):].lower()
+            whole = any(rest.startswith(h) and re.match(r"\s*([|;,.·)(]|$)", rest[len(h):]) for h in known)
+            if not whole and sec_clean.lower() not in known:
+                # A shorter ref is fine only before a trailing note: "(…)", ": …" or "/ …"
+                note = re.compile(re.escape(sec_clean.lower()) + r"\s*[(:/]")
+                if not any(note.match(h) for h in known):
                     errors.append(
                         f"BAD_REF_HEADING {label} {brain.relative_to(root)}:{line_no} -> {num} › {sec_clean}"
                     )
     return checked
+
+
+def bullet_counts(path: Path) -> list[int]:
+    """Number of "- " lines before the first ## heading, then in each section."""
+    in_fence = False
+    counts = [0]
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+        elif not in_fence and H2_RE.match(line):
+            counts.append(0)
+        elif not in_fence and line.startswith("- "):
+            counts[-1] += 1
+    return counts
+
+
+def check_bullets(fr: Path, en: Path, errors: list[str]) -> None:
+    # A different section count is already reported as H2_COUNT_MISMATCH.
+    for section, (a, b) in enumerate(zip(bullet_counts(fr), bullet_counts(en))):
+        if a != b:
+            errors.append(f"BULLET_COUNT_MISMATCH {fr.name} section {section}: FR={a} EN={b}")
 
 
 def check_makefile_template(root: Path, path: Path, errors: list[str]) -> None:
@@ -147,6 +173,7 @@ def main(argv: list[str]) -> int:
         total_h2 += len(fr_h2)
         if len(fr_h2) != len(en_h2):
             errors.append(f"H2_COUNT_MISMATCH {name}: FR={len(fr_h2)} EN={len(en_h2)}")
+        check_bullets(fr_dir / name, en_dir / name, errors)
 
     md_files = [
         p

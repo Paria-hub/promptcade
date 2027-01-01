@@ -394,6 +394,7 @@ Statuts 5.8 : MegaLights, Movie Render Graph, Dataflow prêts pour la production
 - tree shaking : code jamais utilisé retiré du build web ; importer seulement les fonctions utiles
 - no external assets : tout généré par code
 - Spector.js / stats-gl : profilage web
+- threejs-devtools-mcp : inspecter et modifier la scène three.js live via IA (communautaire, MIT)
 - drei helpers : aides prêtes pour React Three Fiber
 - CustomShaderMaterial : modifier un matériau three.js
 - three.quarks : particules pour three.js
