@@ -163,7 +163,7 @@ The guide is detailed for Unreal and C++. For other software these are only the 
 
 Recommended team loop (level 3): `architecture audit` → `1 approved action` → `tests / CI` → adversarial review with [QA Red Team Agent](https://github.com/Paria-hub/qa-red-team-agent) → merge.
 
-To generate a Mermaid diagram strictly from proven project dependencies (Unreal `*.Build.cs` or Unity `*.asmdef`), run read-only: `python3 scripts/arch_graph.py path/to/project --internal-only`.
+To generate a Mermaid diagram strictly from proven project dependencies (Unreal `*.Build.cs` or Unity `*.asmdef`), run the `arch_graph.py` script read-only, at the path given in `SKILL.md` ("Architecture" case), followed by `path/to/project --internal-only`. On Windows the command is `python`; elsewhere, `python3`.
 
 ## Sources
 Read again when in doubt or for a new version:

@@ -33,7 +33,7 @@ SKIP_DIRS = {
 
 BUILD_CS_LIST_RE = re.compile(
     r"\b(?:PublicDependencyModuleNames|PrivateDependencyModuleNames|DynamicallyLoadedModuleNames)"
-    r"\s*\.\s*(?:AddRange\s*\(\s*new\s+string\s*\[\s*\]\s*\{([^}]*)\}|Add\s*\(\s*\"([^\"]+)\"\s*\))",
+    r"\s*\.\s*(?:AddRange\s*\(\s*new\s*(?:(?:string\s*)?\[\s*\]|List\s*<\s*string\s*>\s*(?:\(\s*\))?)\s*\{([^}]*)\}|Add\s*\(\s*\"([^\"]+)\"\s*\))",
     re.DOTALL,
 )
 QUOTED_STR_RE = re.compile(r'"([^"]+)"')
@@ -61,24 +61,37 @@ def parse_unreal_build_cs(path: Path, root: Path) -> tuple[str, list[str], str]:
 
 def parse_unity_asmdef(path: Path, root: Path) -> tuple[str, list[str], str] | None:
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return None
+        # utf-8-sig: Windows editors may save a BOM, which json rejects.
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        data = None
     if not isinstance(data, dict):
+        print(f"Warning: unreadable asmdef skipped: {path.relative_to(root).as_posix()}", file=sys.stderr)
         return None
     module = str(data.get("name") or path.stem).strip()
     refs_raw = data.get("references")
     deps: list[str] = []
     if isinstance(refs_raw, list):
         for r in refs_raw:
-            if isinstance(r, str) and r.strip() and not r.startswith("GUID:"):
+            if isinstance(r, str) and r.strip():
                 deps.append(r.strip())
     rel = path.relative_to(root).as_posix()
     return module, sorted(set(deps)), rel
 
 
+def asmdef_guid(path: Path) -> str | None:
+    """GUID that Unity stores next to the asmdef, in its .meta file."""
+    try:
+        text = path.with_name(path.name + ".meta").read_text(encoding="utf-8-sig", errors="replace")
+    except OSError:
+        return None
+    m = re.search(r"^guid:\s*(\w+)", text, re.MULTILINE)
+    return m.group(1) if m else None
+
+
 def scan_project(root: Path, internal_only: bool = False) -> dict:
     modules: dict[str, dict] = {}
+    guids: dict[str, str] = {}
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         dp = Path(dirpath)
@@ -92,6 +105,20 @@ def scan_project(root: Path, internal_only: bool = False) -> dict:
                 if parsed is not None:
                     mod, deps, rel = parsed
                     modules[mod] = {"engine": "unity", "source": rel, "deps": deps}
+                    guid = asmdef_guid(fp)
+                    if guid:
+                        guids["GUID:" + guid] = mod
+
+    for info in modules.values():
+        resolved = set()
+        for dep in info["deps"]:
+            if not dep.startswith("GUID:"):
+                resolved.add(dep)
+            elif dep in guids:
+                resolved.add(guids[dep])
+            else:
+                print(f"Warning: unknown {dep} in {info['source']}", file=sys.stderr)
+        info["deps"] = sorted(resolved)
 
     internal_names = set(modules.keys())
     edges: list[dict] = []
@@ -109,25 +136,23 @@ def scan_project(root: Path, internal_only: bool = False) -> dict:
     }
 
 
-def safe_id(name: str) -> str:
-    return re.sub(r"[^A-Za-z0-9_]", "_", name)
-
-
 def to_mermaid(report: dict) -> str:
     lines = ["flowchart TD"]
     if not report["modules"]:
         lines.append('  empty["No *.Build.cs or *.asmdef files found"]')
         return "\n".join(lines)
 
+    # Numbered ids: names like "Game.UI"/"Game_UI" or "end" would collide or break Mermaid.
+    ids: dict[str, str] = {}
     for mod in sorted(report["modules"].keys()):
-        lines.append(f'  {safe_id(mod)}["{mod}"]')
-    seen_external: set[str] = set()
+        ids[mod] = f"m{len(ids)}"
+        lines.append(f'  {ids[mod]}["{mod}"]')
     for edge in report["edges"]:
         dst = edge["to"]
-        if dst not in report["modules"] and dst not in seen_external:
-            seen_external.add(dst)
-            lines.append(f'  {safe_id(dst)}["{dst}"]')
-        lines.append(f"  {safe_id(edge['from'])} --> {safe_id(dst)}")
+        if dst not in ids:
+            ids[dst] = f"m{len(ids)}"
+            lines.append(f'  {ids[dst]}["{dst}"]')
+        lines.append(f"  {ids[edge['from']]} --> {ids[dst]}")
     return "\n".join(lines)
 
 

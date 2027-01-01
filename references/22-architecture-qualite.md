@@ -163,7 +163,7 @@ Le guide est détaillé pour Unreal et C++. Pour les autres logiciels, ce sont s
 
 Boucle équipe conseillée (niveau 3) : `audit architecture` → `1 action validée` → `tests / CI` → relecture adversariale avec [QA Red Team Agent](https://github.com/Paria-hub/qa-red-team-agent) → fusion.
 
-Pour générer un schéma Mermaid uniquement à partir des vraies dépendances du projet (Unreal `*.Build.cs` ou Unity `*.asmdef`), lancer en lecture seule : `python3 scripts/arch_graph.py chemin/du/projet --internal-only`.
+Pour générer un schéma Mermaid uniquement à partir des vraies dépendances du projet (Unreal `*.Build.cs` ou Unity `*.asmdef`), lancer en lecture seule le script `arch_graph.py`, au chemin donné dans `SKILL.md` (cas « Architecture »), suivi de `chemin/du/projet --internal-only`. Sous Windows, la commande est `python` ; ailleurs, `python3`.
 
 ## Sources
 À relire en cas de doute ou de nouvelle version :

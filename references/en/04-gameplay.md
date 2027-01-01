@@ -127,6 +127,7 @@ The numbers are starting points to tune while playing.
 
 ## Physics
 - rigid body physics: solid objects
+- rigid-body dynamics: motion of rigid objects (impacts, tipping, collapses)
 - soft body physics: soft objects
 - fixed timestep simulation: stable physics
 - physics interpolation: avoids visual stutter

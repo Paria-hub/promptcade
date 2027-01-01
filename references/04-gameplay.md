@@ -127,6 +127,7 @@ Les chiffres sont des points de départ à régler en jouant.
 
 ## Physique
 - rigid body physics : objets solides
+- rigid-body dynamics : dynamique des corps rigides (chocs, bascules, effondrements)
 - soft body physics : objets mous
 - fixed timestep simulation : physique stable
 - physics interpolation : évite les saccades visuelles
