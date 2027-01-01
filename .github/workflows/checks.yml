@@ -1,0 +1,65 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Promptcade consistency checks
+        run: python scripts/check_promptcade.py .
+      - name: Verify Makefile template under parallel make (-j3)
+        run: |
+          python - <<'PY'
+          import re, subprocess, tempfile
+          from pathlib import Path
+
+          for rel in ("references/23-modeles-architecture.md", "references/en/23-modeles-architecture.md"):
+              text = Path(rel).read_text(encoding="utf-8")
+              m = re.search(r"```make\s*\n(.*?)```", text, re.DOTALL)
+              assert m, f"Makefile block missing in {rel}"
+              makefile = m.group(1)
+
+              # Adapt command runners to portable shell stubs while preserving exact dependency graph
+              makefile = makefile.replace("$(PS) [Tools/build.ps1]", "sh build.sh")
+              makefile = makefile.replace("$(PS) [Tools/test.ps1]", "sh test.sh")
+              makefile = makefile.replace("ruff check [Tools]", "sh lint.sh")
+
+              with tempfile.TemporaryDirectory() as tmp:
+                  t = Path(tmp)
+                  (t / "Makefile").write_text(makefile, encoding="utf-8")
+                  (t / "build.sh").write_text("sleep 0.4; echo ok > built.stamp\n", encoding="utf-8")
+                  (t / "test.sh").write_text("test -f built.stamp\n", encoding="utf-8")
+                  (t / "lint.sh").write_text("exit 0\n", encoding="utf-8")
+                  subprocess.run(["make", "-j3", "check"], cwd=t, check=True)
+                  print(f"make -j3 check OK for {rel}")
+          PY
+      - name: Verify C++17 virtual/override/final rule
+        run: |
+          cat <<'CPP' > /tmp/ue_override_check.cpp
+          struct Base {
+              virtual ~Base() = default;
+              virtual int Apply(int x) { return x; }
+          };
+          struct Attack : Base {
+              int Apply(int x) override
+          #ifdef FORBID_OVERRIDE
+              final
+          #endif
+              { return x + 1; }
+          };
+          struct HeavyAttack : Attack {
+              int Apply(int x) override { return x + 2; }
+          };
+          int main() { HeavyAttack h; return h.Apply(0) == 2 ? 0 : 1; }
+          CPP
+          g++ -std=c++17 /tmp/ue_override_check.cpp -o /tmp/ue_override_ok
+          /tmp/ue_override_ok
+          ! g++ -std=c++17 -DFORBID_OVERRIDE /tmp/ue_override_check.cpp -o /tmp/ue_override_fail 2>/dev/null
+          echo "C++17 virtual/override/final rule OK"
