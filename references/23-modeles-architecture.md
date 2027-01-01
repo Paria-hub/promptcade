@@ -206,3 +206,52 @@ MANQUE : [pièce] · [terme pro expliqué] · [où on a cherché]
 À FAIRE : 1) … 2) … 3) …
 PAS VÉRIFIÉ : [point] · [pourquoi]
 ```
+
+## Modèles rapides hors Unreal
+Points de départ légers à adapter (non testés dans chaque moteur).
+
+**Unity** (`Assets/Game/Game.asmdef`) :
+```json
+{
+  "name": "Game.Core",
+  "references": [],
+  "autoReferenced": false
+}
+```
+Garder tous les fichiers `.meta` dans Git et ajouter Smart Merge / LFS pour les scènes et assets binaires.
+
+**Web / TypeScript** (`package.json` à la place du `Makefile`) :
+```json
+{
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test"
+  }
+}
+```
+
+**Godot** (`.gitattributes` + rangement par sujet `scenes/<sujet>/`) :
+```
+*.png filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+```
+Mettre la scène `.tscn` et son script `.gd` côte à côte, et utiliser `Resource` pour les réglages.
+
+**Roblox** (`default.project.json` Rojo minimal) :
+```json
+{
+  "name": "MonJeu",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Shared": { "$path": "src/shared" } },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    }
+  }
+}
+```
+Compléter avec StyLua (format) et Selene (analyse statique) si le projet les utilise déjà.

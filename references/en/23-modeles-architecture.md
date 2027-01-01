@@ -206,3 +206,52 @@ MISSING: [piece] · [professional term explained] · [where it was searched for]
 TO DO: 1) … 2) … 3) …
 NOT CHECKED: [point] · [why]
 ```
+
+## Quick templates outside Unreal
+Lightweight starting points to adapt (not field-tested in every engine).
+
+**Unity** (`Assets/Game/Game.asmdef`):
+```json
+{
+  "name": "Game.Core",
+  "references": [],
+  "autoReferenced": false
+}
+```
+Keep all `.meta` files in Git and add Smart Merge / LFS for binary scenes and assets.
+
+**Web / TypeScript** (`package.json` instead of `Makefile`):
+```json
+{
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test"
+  }
+}
+```
+
+**Godot** (`.gitattributes` + feature folders `scenes/<topic>/`):
+```
+*.png filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+```
+Keep the `.tscn` scene and its `.gd` script side by side, and use `Resource` for settings.
+
+**Roblox** (minimal Rojo `default.project.json`):
+```json
+{
+  "name": "MyGame",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Shared": { "$path": "src/shared" } },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    }
+  }
+}
+```
+Pair with StyLua (formatting) and Selene (linting) if the project already uses them.

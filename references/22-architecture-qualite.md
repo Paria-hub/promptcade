@@ -160,6 +160,10 @@ Le guide est détaillé pour Unreal et C++. Pour les autres logiciels, ce sont s
 - [ ] Les licences des assets permettent de les partager avec l'équipe
 - [ ] Trois petites tâches sont prêtes pour un nouveau dev
 
+Boucle équipe conseillée (niveau 3) : `audit architecture` → `1 action validée` → `tests / CI` → relecture adversariale avec [QA Red Team Agent](https://github.com/Paria-hub/qa-red-team-agent) → fusion.
+
+Pour générer un schéma Mermaid uniquement à partir des vraies dépendances du projet (Unreal `*.Build.cs` ou Unity `*.asmdef`), lancer en lecture seule : `python3 scripts/arch_graph.py chemin/du/projet --internal-only`.
+
 ## Sources
 À relire en cas de doute ou de nouvelle version :
 [Règles C++ d'Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine) ·
