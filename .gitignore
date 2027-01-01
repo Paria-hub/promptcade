@@ -18,6 +18,12 @@
 !/.github/ISSUE_TEMPLATE/bug_report.md
 !/.github/ISSUE_TEMPLATE/prompt_result.md
 !/.github/ISSUE_TEMPLATE/keyword.md
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/checks.yml
+!/scripts/
+/scripts/*
+!/scripts/check_promptcade.py
 !/references/
 /references/*
 !/references/[0-9][0-9]-*.md

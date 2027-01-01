@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""
+Static consistency checker for Promptcade (zero external dependencies).
+
+Checks:
+1. Every numbered file in references/ has an exact counterpart in references/en/ (and vice versa).
+2. Level-2 (## ) heading counts match between every FR/EN pair.
+3. Relative Markdown links in README.md, README.fr.md, SKILL.md and references/**/*.md resolve.
+4. Numbered section references in 15-cerveau.md (FR & EN, e.g. "04 › Title") match an existing ## heading.
+5. The Makefile template in 23-modeles-architecture.md (FR & EN) keeps "test: build" and "check: lint test"
+   with real tabs on recipe lines.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
+REF_RE = re.compile(r"\b(\d{2})\s*›\s*([^|\n,;·)]+)")
+H2_RE = re.compile(r"^##\s+(.+?)\s*$")
+MAKE_BLOCK_RE = re.compile(r"```make\s*\n(.*?)```", re.DOTALL)
+
+
+def extract_h2(path: Path) -> list[str]:
+    in_fence = False
+    headings: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        m = H2_RE.match(line)
+        if m:
+            headings.append(m.group(1).strip())
+    return headings
+
+
+def check_links(root: Path, files: list[Path], errors: list[str]) -> int:
+    checked = 0
+    for md in files:
+        in_fence = False
+        for line_no, line in enumerate(md.read_text(encoding="utf-8").splitlines(), start=1):
+            if line.strip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
+            for m in LINK_RE.finditer(line):
+                target = m.group(1).strip()
+                if (
+                    not target
+                    or target.startswith(("http://", "https://", "mailto:", "file://"))
+                    or "{" in target
+                    or "[" in target
+                ):
+                    continue
+                resolved = (md.parent / target).resolve()
+                checked += 1
+                if not resolved.exists():
+                    errors.append(f"BROKEN_LINK {md.relative_to(root)}:{line_no} -> {target}")
+    return checked
+
+
+def check_brain_refs(root: Path, ref_dir: Path, label: str, errors: list[str]) -> int:
+    brain = ref_dir / "15-cerveau.md"
+    if not brain.exists():
+        errors.append(f"MISSING_BRAIN {label}: {brain}")
+        return 0
+
+    headings_by_num: dict[str, set[str]] = {}
+    for p in sorted(ref_dir.glob("[0-9][0-9]-*.md")):
+        num = p.name[:2]
+        headings_by_num[num] = {h.lower() for h in extract_h2(p)}
+
+    checked = 0
+    for line_no, line in enumerate(brain.read_text(encoding="utf-8").splitlines(), start=1):
+        for m in REF_RE.finditer(line):
+            num = m.group(1)
+            sec = m.group(2).strip().rstrip(".").strip()
+            # Drop parenthetical hints or trailing slash sub-items
+            sec_clean = sec.split(" (")[0].strip()
+            checked += 1
+            known = headings_by_num.get(num, set())
+            if not known:
+                errors.append(f"BAD_REF_FILE {label} {brain.relative_to(root)}:{line_no} -> {num}")
+                continue
+            if sec_clean.lower() not in known:
+                # Allow prefix match for headings with trailing notes
+                if not any(h.startswith(sec_clean.lower()) for h in known):
+                    errors.append(
+                        f"BAD_REF_HEADING {label} {brain.relative_to(root)}:{line_no} -> {num} › {sec_clean}"
+                    )
+    return checked
+
+
+def check_makefile_template(root: Path, path: Path, errors: list[str]) -> None:
+    if not path.exists():
+        errors.append(f"MISSING_FILE {path.relative_to(root)}")
+        return
+    text = path.read_text(encoding="utf-8")
+    m = MAKE_BLOCK_RE.search(text)
+    if not m:
+        errors.append(f"MISSING_MAKEFILE_BLOCK {path.relative_to(root)}")
+        return
+    block = m.group(1)
+    if "test: build" not in block:
+        errors.append(f"MAKEFILE_MISSING_DEP {path.relative_to(root)}: expected 'test: build'")
+    if "check: lint test" not in block:
+        errors.append(f"MAKEFILE_MISSING_CHECK {path.relative_to(root)}: expected 'check: lint test'")
+    # Check recipe lines under targets use tabs, not leading spaces
+    in_target = False
+    for line in block.splitlines():
+        if re.match(r"^[a-zA-Z0-9_.-]+:", line):
+            in_target = True
+            continue
+        if not line.strip() or line.lstrip().startswith("#"):
+            if not line.strip():
+                in_target = False
+            continue
+        if in_target and line.startswith(" ") and not line.startswith("\t"):
+            errors.append(f"MAKEFILE_SPACE_INDENT {path.relative_to(root)}: {line!r}")
+
+
+def main(argv: list[str]) -> int:
+    root = Path(argv[1]).resolve() if len(argv) > 1 else Path(__file__).resolve().parent.parent
+    fr_dir = root / "references"
+    en_dir = fr_dir / "en"
+    errors: list[str] = []
+
+    fr_files = sorted(p.name for p in fr_dir.glob("[0-9][0-9]-*.md"))
+    en_files = sorted(p.name for p in en_dir.glob("[0-9][0-9]-*.md"))
+
+    if fr_files != en_files:
+        only_fr = sorted(set(fr_files) - set(en_files))
+        only_en = sorted(set(en_files) - set(fr_files))
+        if only_fr:
+            errors.append(f"PAIR_MISSING_EN {only_fr}")
+        if only_en:
+            errors.append(f"PAIR_MISSING_FR {only_en}")
+
+    total_h2 = 0
+    for name in sorted(set(fr_files) & set(en_files)):
+        fr_h2 = extract_h2(fr_dir / name)
+        en_h2 = extract_h2(en_dir / name)
+        total_h2 += len(fr_h2)
+        if len(fr_h2) != len(en_h2):
+            errors.append(f"H2_COUNT_MISMATCH {name}: FR={len(fr_h2)} EN={len(en_h2)}")
+
+    md_files = [
+        p
+        for p in [root / "README.md", root / "README.fr.md", root / "SKILL.md"]
+        if p.exists()
+    ]
+    md_files.extend(sorted(fr_dir.glob("[0-9][0-9]-*.md")))
+    md_files.extend(sorted(en_dir.glob("[0-9][0-9]-*.md")))
+    links_checked = check_links(root, md_files, errors)
+
+    fr_refs = check_brain_refs(root, fr_dir, "FR", errors)
+    en_refs = check_brain_refs(root, en_dir, "EN", errors)
+
+    check_makefile_template(root, fr_dir / "23-modeles-architecture.md", errors)
+    check_makefile_template(root, en_dir / "23-modeles-architecture.md", errors)
+
+    print(
+        f"Checked: {len(fr_files)} FR/EN pairs, {total_h2} H2 headings/lang, "
+        f"{links_checked} local links, {fr_refs} FR / {en_refs} EN brain refs."
+    )
+    if errors:
+        print(f"FAILED ({len(errors)} issue(s)):", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+    print("OK: all Promptcade checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))
