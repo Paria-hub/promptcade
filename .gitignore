@@ -9,6 +9,7 @@
 /assets/*
 !/assets/prompt-dark.svg
 !/assets/prompt-light.svg
+!/assets/architecture-flow-en.png
 !/LICENSE
 !/CONTRIBUTING.md
 !/.github/
