@@ -115,6 +115,10 @@ Les noms anglais marchent aussi : `project`, `help`, `category`, `next`, `batch`
 
 La création et la lecture de plusieurs chats demandent l'application Claude. Ailleurs, Promptcade donne la liste et les messages à coller.
 
+### Flux de `/promptcade architecture`
+
+![Schéma du flux /promptcade architecture (en anglais)](assets/architecture-flow-en.png)
+
 ## Les 5 niveaux
 
 | Niveau | Pour quoi | Mots-clés |

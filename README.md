@@ -113,6 +113,10 @@ The French names work too: `projet`, `aide`, `categorie`, `suite`, `lot`, `valid
 
 Creating and reading several chats requires the Claude app. Elsewhere, Promptcade gives you the list and the messages to paste.
 
+### Architecture workflow
+
+![How /promptcade architecture works](assets/architecture-flow-en.png)
+
 ## The 5 levels
 
 | Level | Use it for | Keywords |
