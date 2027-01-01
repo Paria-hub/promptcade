@@ -26,6 +26,9 @@
 /scripts/*
 !/scripts/check_promptcade.py
 !/scripts/arch_graph.py
+!/tests/
+/tests/*
+!/tests/test_scripts.py
 !/references/
 /references/*
 !/references/[0-9][0-9]-*.md
