@@ -39,6 +39,7 @@ One document answers one question. Never the same information in two places: lin
 - ARCHITECTURE.md: map of the code in one or two pages, only what rarely changes
 - CONVENTIONS.md: names, folders, code style
 - CONTRIBUTING.md: how to propose a change
+- CHANGELOG.md: notable changes per version, newest first (Keep a Changelog)
 - ADR (architecture decision record): one decision, its context, its consequences; never erased, only replaced
 - GLOSSARY: words specific to the game, with their name in the code
 - C4 model: draw the system by zooming in, from the widest view to the most precise
@@ -74,7 +75,7 @@ Apart: Tests, Dev, Editor
 - intention-revealing names: the name says what it is for
 - small functions: one function, one task
 - early return: leave early to avoid nested conditions
-- comments explain why: the comment says why, the code says what
+- comments explain why: the comment says why, the code says what; no commented-out code; a `TODO` states its context or trigger
 - dead code removal: useless code goes away, Git keeps it
 - consistent language: a single language for the code; English helps when other devs join
 - line length limit: about 120 characters, to read without scrolling
@@ -180,4 +181,6 @@ Read again when in doubt or for a new version:
 [SemVer](https://semver.org/) ·
 [EditorConfig](https://editorconfig.org/) ·
 [pre-commit](https://pre-commit.com/) ·
-[Game Programming Patterns](https://gameprogrammingpatterns.com/)
+[Game Programming Patterns](https://gameprogrammingpatterns.com/) ·
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) ·
+[Code comments](https://stackoverflow.blog/2021/12/23/best-practices-for-writing-code-comments/)

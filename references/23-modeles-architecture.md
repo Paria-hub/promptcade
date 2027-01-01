@@ -196,6 +196,36 @@ select = ["E", "F", "I", "B"]
 | [raccourci pris] | [fichier] | [gêne réelle] | [déclencheur] |
 ```
 
+## Modèle de CHANGELOG.md
+À la racine. Format [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), du plus récent au plus ancien.
+
+```markdown
+# Changelog
+
+## [Unreleased]
+### Added
+- [nouvelle fonctionnalité]
+
+### Changed
+- [changement dans l'existant]
+
+### Deprecated
+- [fonction appelée à disparaître]
+
+### Removed
+- [fonction retirée]
+
+### Fixed
+- [bug corrigé]
+
+### Security
+- [correctif lié à la sécurité, sans détail exploitable]
+
+## [0.1.0] - YYYY-MM-DD
+### Added
+- [première version jouable]
+```
+
 ## Modèle de rapport d'audit
 Une page au maximum :
 ```
