@@ -120,13 +120,16 @@ At the root. Replace the paths in brackets with the project's scripts, as relati
 PS := powershell -NoProfile -ExecutionPolicy Bypass -File
 
 .DEFAULT_GOAL := help
-.PHONY: help build test lint check
+.PHONY: help build test lint check map find show
 
 help:
 	$(info make build : build the project)
 	$(info make test  : run the tests)
 	$(info make lint  : check the Python scripts)
 	$(info make check : check everything before a commit)
+	$(info make map   : list project scripts)
+	$(info make find  : search a term with Q=term)
+	$(info make show  : display a file with F=path)
 	@exit 0
 
 build:
@@ -139,6 +142,15 @@ lint:
 	ruff check [Tools]
 
 check: lint test
+
+map:
+	@git ls-files '*.lua' '*.ts' '*.js' '*.cs' '*.cpp' '*.h' '*.py'
+
+find:
+	@git grep -n "$(Q)" -- '*.lua' '*.ts' '*.js' '*.cs' '*.cpp' '*.h' '*.py'
+
+show:
+	@cat -n "$(F)"
 ```
 
 ## Format settings template

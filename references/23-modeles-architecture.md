@@ -120,13 +120,16 @@ Date : [date] · État : [proposée, acceptée, remplacée par 000X]
 PS := powershell -NoProfile -ExecutionPolicy Bypass -File
 
 .DEFAULT_GOAL := help
-.PHONY: help build test lint check
+.PHONY: help build test lint check map find show
 
 help:
 	$(info make build : compiler le projet)
 	$(info make test  : lancer les tests)
 	$(info make lint  : controler les scripts Python)
 	$(info make check : tout verifier avant un commit)
+	$(info make map   : lister les scripts du projet)
+	$(info make find  : chercher un mot avec Q=mot)
+	$(info make show  : afficher un fichier avec F=chemin)
 	@exit 0
 
 build:
@@ -139,6 +142,15 @@ lint:
 	ruff check [Tools]
 
 check: lint test
+
+map:
+	@git ls-files '*.lua' '*.ts' '*.js' '*.cs' '*.cpp' '*.h' '*.py'
+
+find:
+	@git grep -n "$(Q)" -- '*.lua' '*.ts' '*.js' '*.cs' '*.cpp' '*.h' '*.py'
+
+show:
+	@cat -n "$(F)"
 ```
 
 ## Modèle de réglages de format
