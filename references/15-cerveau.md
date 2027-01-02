@@ -168,6 +168,7 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Une poursuite | 12 › Circulation et poursuite ; 02 › Caméra de plus ; 07 › Course et véhicules | caméra de vitesse |
 | Un jeu mobile | 13 › Commandes ; 13 › Écran ; 13 › Performance | tester sur un vrai téléphone |
 | Un jeu Roblox | 06 › Roblox ; 07 › Expériences Roblox ; 13 › Commandes | serveur qui décide, tactile |
+| Un serveur ou un mode nanos world, du Lua | 06 › Nanos world ; 18 › Sécurité | serveur qui décide, packages |
 | Un jeu en ligne | 18 › Choisir le modèle ; 18 › Synchroniser ; 04 › Multijoueur | à prévoir dès le départ, coût du serveur |
 | Un combat en ligne | 18 › Combat en réseau ; 18 › Sécurité ; 04 › Combat | test avec 100 ms de délai |
 | Jouer entre amis | 18 › Parties et social ; 18 › Connexion | code pour rejoindre, départ d'un joueur |
@@ -254,6 +255,7 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Quêtes | 11 › Quêtes |
 | Reflets | 02 › Reflets et transparence |
 | Roblox | 06 › Roblox |
+| Nanos world, Lua | 06 › Nanos world |
 | Shaders | 02 › Shaders ; 02 › Shaders utiles |
 | Sons | 05 › Sons ; 05 › Création des sons |
 | Squelette | 03 › Rig ; 03 › Équivalences par logiciel |

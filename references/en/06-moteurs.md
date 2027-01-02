@@ -603,6 +603,33 @@ Not tested yet. Rule at every step: "Show me a screenshot and wait for my approv
 - ResourceSaver: save data
 - Export templates: PC, web and mobile versions
 
+## Nanos world (Lua)
+Multiplayer sandbox on Unreal Engine 5, scripted in Lua 5.4. Checked: January 2027 (docs a1.177). According to the docs the game is in closed testing (alpha sign-up) and no page read states its price: check before promising it is free. The dedicated server is downloaded from Steam or with SteamCMD. Docs: https://docs.nanos-world.com
+
+- Package: a folder in the server's `Packages/` (lowercase, digits, dashes) with `Package.toml`, `Server/Index.lua`, `Client/Index.lua`, `Shared/Index.lua`. Types: `script`, `game-mode` (only one loaded), `map`, `loading-screen`, `c-module`
+- Load: `Config.toml`, `[game]` section (`map`, `game_mode`, `packages`). Reload: console command `package reload <name>`. New package: run the server with `--cli add package <name>`. Port 7777
+- Code: `Package.Require("file.lua")`, `Package.Export` to share between packages (each package has its own Lua environment). `io` and part of `os` are disabled
+- Network: the server decides. `Events.CallRemote`, `Events.BroadcastRemote`, `Events.SubscribeRemote` (remote); `Events.Call`, `Events.Subscribe` (same side); `SetValue(key, value, true)` to sync. Never trust the client: check type, distance, ownership and rate
+- Classes: `Character`, `Weapon`, `Melee`, `Grenade`, `Prop`, `StaticMesh`, `VehicleWheeled`, `VehicleWater`, `Trigger`, `Light`, `Particle` in the world; `Sound`, `Canvas`, `WebUI`, `Widget` client only
+- Services: `Input`, `Timer`, `Trace` (client), `Navigation` (client, needs a NavMesh), `Sky`, `PostProcess`, `Viewport`, `Database` (server), `Package.SetPersistentData` (small data)
+- Assets: references `pack::Name` (e.g. `nanos-world::SK_Male`). Custom assets: ADK on Unreal 5.7, then cooking
+
+Equivalents (the tables in the other files have no nanos world column):
+
+| Need | Nanos world |
+|---|---|
+| Movement | `Character`: `SetSpeedMultiplier`, `SetGaitMode`, `SetStanceMode` |
+| Animation and ragdoll | `PlayAnimation`, `SetRagdollMode` |
+| Camera | `SetCameraMode`, `SetViewMode`, `SetFOVMultiplier` |
+| Hit zone | `Trigger` (`BeginOverlap`), `Trace.LineSingle` |
+| Damage | `ApplyDamage`, server side |
+| Interface | `WebUI` (HTML and CSS), `Canvas`, `Widget` |
+| Particles and sound | `Particle` (Cascade, Niagara), `Sound` (`.ogg` works) |
+| Light and sky | `Light`, `Sky.SetTimeOfDay`, `PostProcess` |
+| Vehicle | `VehicleWheeled`: `SetEngineSetup`, `SetSteeringSetup`, `SetWheel` |
+| AI | `Navigation.FindPathToLocation` (read the docs' AI guide first) |
+| Saving | `Database` (SQLite, MySQL, PostgreSQL), persistent data |
+
 ## Godot and Web equivalents
 
 For Unity, Unreal, Blender and Roblox, see the table in each file. Godot is free, with no cut of your sales.

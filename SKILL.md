@@ -1,6 +1,6 @@
 ---
 name: promptcade
-description: "Propose les bons mots-clés techniques et écrit le prompt final pour créer ou continuer un jeu vidéo (Unity, Unreal, Blender, Blender MCP, Roblox, web/three.js, Godot), dans tous les styles (réaliste, semi-réaliste, cartoon, anime, pixel, low poly) et tous les genres Steam. À utiliser quand l'utilisateur demande des mots-clés, un lexique, un prompt de jeu, d'améliorer un prompt ou un rendu, comment décrire un effet, ou créer une map, un niveau ou un monde, ou des packs et outils gratuits (3D, textures, sons, musique, effets, interface) avec leurs crédits. Aussi quand l'utilisateur demande de l'aide sur un jeu déjà en cours (bug, amélioration, ajout, reprise après une pause), et pour lancer et organiser un projet : plan, dossiers, chats séparés par sujet, étapes qui s'enchaînent, trace Obsidian après validation. Aussi pour relire une catégorie de plusieurs chats du même projet et proposer ce qu'il manque. Et pour une architecture propre, un code lisible, la doc technique, un Makefile."
+description: "Propose les bons mots-clés techniques et écrit le prompt final pour créer ou continuer un jeu vidéo (Unity, Unreal, Blender, Blender MCP, Roblox, web/three.js, Godot, nanos world en Lua), dans tous les styles (réaliste, semi-réaliste, cartoon, anime, pixel, low poly) et tous les genres Steam. À utiliser quand l'utilisateur demande des mots-clés, un lexique, un prompt de jeu, d'améliorer un prompt ou un rendu, comment décrire un effet, ou créer une map, un niveau ou un monde, ou des packs et outils gratuits (3D, textures, sons, musique, effets, interface) avec leurs crédits. Aussi quand l'utilisateur demande de l'aide sur un jeu déjà en cours (bug, amélioration, ajout, reprise après une pause), et pour lancer et organiser un projet : plan, dossiers, chats séparés par sujet, étapes qui s'enchaînent, trace Obsidian après validation. Aussi pour relire une catégorie de plusieurs chats du même projet et proposer ce qu'il manque. Et pour une architecture propre, un code lisible, la doc technique, un Makefile."
 argument-hint: "[project | help | category | next | batch | approve | status | studio | architecture | short | normal | language] or [light | medium | strong | very strong | max] + idea (FR: projet, aide, categorie, suite, lot, valide, bilan, studio, court, normal, langue ; faible à max fort)"
 ---
 
@@ -72,7 +72,7 @@ L'utilisateur parle avec des mots simples et ne connaît pas les termes pros. C'
 
 ## Lexique
 
-Économise les tokens : cherche d'abord la section utile (titres `## `), puis lis seulement cette section. N'ouvre jamais tous les fichiers d'un coup. Les fichiers 01 à 05, 09 à 13, 17 et 18 ont une section `Équivalences par logiciel` : lis-la dès que le logiciel est connu. Pour Godot et le web, lis aussi celle de 06.
+Économise les tokens : cherche d'abord la section utile (titres `## `), puis lis seulement cette section. N'ouvre jamais tous les fichiers d'un coup. Les fichiers 01 à 05, 09 à 13, 17 et 18 ont une section `Équivalences par logiciel` : lis-la dès que le logiciel est connu. Pour Godot et le web, lis aussi celle de 06. Pour nanos world, tout est dans la section `Nanos world` de 06.
 
 | Fichier | Contenu |
 |---|---|
@@ -81,7 +81,7 @@ L'utilisateur parle avec des mots simples et ne connaît pas les termes pros. C'
 | [03-personnages-animation.md](references/03-personnages-animation.md) | Concept, visage, habits, éditeur, jeu d'acteur, créatures, rig, animation, équivalences par logiciel |
 | [04-gameplay.md](references/04-gameplay.md) | Game feel, combat, sabre, tir, IA, physique, niveaux, progression, systèmes, code, réseau, interface |
 | [05-vfx-audio.md](references/05-vfx-audio.md) | Particules, impacts, magie, monde, sons, mixage, musique, équivalences par logiciel |
-| [06-moteurs.md](references/06-moteurs.md) | Termes propres à Unreal, Unity, Roblox, Web, Blender, Blender MCP, Godot |
+| [06-moteurs.md](references/06-moteurs.md) | Termes propres à Unreal, Unity, Roblox, Web, Blender, Blender MCP, Godot, Nanos world |
 | [07-genres.md](references/07-genres.md) | Packs par genre Steam |
 | [08-outils-personnages.md](references/08-outils-personnages.md) | Outils gratuits, licences, MCP |
 | [09-maps.md](references/09-maps.md) | Création de maps : plan, relief, biomes, villes, donjons, lieux types, dangers, multijoueur, génération, contrôle qualité, outils gratuits |
@@ -158,14 +158,14 @@ Toujours, même sans avoir lu 21 :
 
 ## Règle : tous les logiciels
 
-Logiciels couverts : Unity, Unreal, Blender, Blender MCP, Roblox, web et Godot.
+Logiciels couverts : Unity, Unreal, Blender, Blender MCP, Roblox, web, Godot et nanos world (Lua).
 
 - Chaque sujet (personnage, map, combat, effets, son…) doit pouvoir être fait dans chacun de ces logiciels.
 - Dans un prompt, écris les vrais noms du logiciel visé, pas un terme général seul.
 - Si le logiciel n'est pas précisé et que ça change le prompt, demande lequel.
 - Si l'utilisateur en veut plusieurs, donne une base commune puis une ligne par logiciel.
 - Si une chose n'existe pas dans un logiciel, dis-le et donne l'équivalent le plus proche.
-- Sépare la création (Blender, Blender MCP) de l'intégration (Unity, Unreal, Roblox) : un prompt pour chacune.
+- Sépare la création (Blender, Blender MCP) de l'intégration (Unity, Unreal, Roblox, nanos world) : un prompt pour chacune.
 - Avec Blender MCP, n'utilise que les fonctions gratuites listées dans 06.
 
 ## Étape 1 : comprendre
@@ -174,7 +174,7 @@ Trouve quatre choses : moteur, style, genre, objectif de la séance (créer, con
 
 - Si un projet est ouvert, regarde ses fichiers pour déduire le moteur, sa version et ce qui existe déjà. Ne demande pas ce que le projet montre.
 - S'il manque une info qui change vraiment le résultat, pose UNE question avec des choix. Sinon choisis, et dis ton choix en une ligne.
-- Sans moteur indiqué : web = three.js, 2D web = Phaser, Roblox = Studio, réaliste haut de gamme = Unreal, le reste = Unity URP.
+- Sans moteur indiqué : web = three.js, 2D web = Phaser, Roblox = Studio, nanos world = packages Lua, réaliste haut de gamme = Unreal, le reste = Unity URP.
 
 ## Étape 2 : choisir le niveau
 
