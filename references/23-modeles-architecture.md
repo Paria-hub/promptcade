@@ -297,3 +297,16 @@ Mettre la scène `.tscn` et son script `.gd` côte à côte, et utiliser `Resour
 }
 ```
 Compléter avec StyLua (format) et Selene (analyse statique) si le projet les utilise déjà.
+
+## Modèle CLAUDE.md / AGENTS.md
+À copier à la racine d'un projet de jeu pour que toute IA respecte l'architecture sans qu'il faille le répéter.
+
+````markdown
+## Architecture & Continuité (obligatoire)
+
+- Avant toute modification, lis `ARCHITECTURE.md` et `CONVENTIONS.md` (s'ils existent).
+- **Code présent et futur** : tout fichier créé ou modifié doit respecter l'architecture et les conventions documentées.
+- **Code passé (legacy)** : ne réécris jamais tout d'un coup et ne mélange pas rangement + nouvelle feature dans un même commit. Migre le code ancien progressivement dans des commits dédiés (avec un ADR si une règle d'architecture change).
+- **Trouver / lire le code (sans tout charger)** : utilise `make map` (liste des scripts), `make find Q=<mot>` (`fichier:ligne`) et `make show F=<chemin>` (fichier numéroté).
+- **Preuve obligatoire** : après chaque changement, lance `make check` et, si présent, `arch_graph.py` pour vérifier que le graphe de dépendances reste cohérent.
+````

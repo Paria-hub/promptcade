@@ -297,3 +297,16 @@ Keep the `.tscn` scene and its `.gd` script side by side, and use `Resource` for
 }
 ```
 Pair with StyLua (formatting) and Selene (linting) if the project already uses them.
+
+## CLAUDE.md / AGENTS.md template
+Copy to a game project's root so every AI follows the architecture without being told again.
+
+````markdown
+## Architecture & Continuity (required)
+
+- Before any change, read `ARCHITECTURE.md` and `CONVENTIONS.md` (if they exist).
+- **Present and future code**: every created or modified file must follow the documented architecture and conventions.
+- **Past (legacy) code**: never rewrite everything at once and never mix tidying with a new feature in the same commit. Migrate legacy code gradually in dedicated commits (with an ADR if an architecture rule changes).
+- **Finding / reading code (without loading everything)**: use `make map` (list scripts), `make find Q=<term>` (`file:line`), and `make show F=<path>` (numbered file).
+- **Required proof**: after every change, run `make check` and, if available, `arch_graph.py` to verify that the dependency graph stays consistent.
+````
