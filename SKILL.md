@@ -72,7 +72,7 @@ L'utilisateur parle avec des mots simples et ne connaît pas les termes pros. C'
 
 ## Lexique
 
-Économise les tokens : cherche d'abord la section utile (titres `## `), puis lis seulement cette section. N'ouvre jamais tous les fichiers d'un coup. Les fichiers 01 à 05, 09 à 13, 17 et 18 ont une section `Équivalences par logiciel` : lis-la dès que le logiciel est connu. Pour Godot et le web, lis aussi celle de 06. Pour nanos world, tout est dans la section `Nanos world` de 06.
+Économise les tokens : cherche d'abord la section utile (titres `## `), puis lis seulement cette section. N'ouvre jamais tous les fichiers d'un coup. Les fichiers 01 à 05, 09 à 13, 17 et 18 ont une section `Équivalences par logiciel` : lis-la dès que le logiciel est connu. Pour Godot et le web, lis aussi celle de 06. Pour nanos world, lis la section `Nanos world` de 06 (Lua) et `Spécificités nanos world (ADK UE5)` de 09 (maps).
 
 | Fichier | Contenu |
 |---|---|
