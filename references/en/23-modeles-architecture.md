@@ -118,6 +118,10 @@ At the root. Replace the paths in brackets with the project's scripts, as relati
 ```make
 # Project shortcuts. The real scripts still work without make.
 PS := powershell -NoProfile -ExecutionPolicy Bypass -File
+PY := python3
+ifeq ($(OS),Windows_NT)
+PY := python
+endif
 
 .DEFAULT_GOAL := help
 .PHONY: help build test lint check map find show
@@ -144,13 +148,17 @@ lint:
 check: lint test
 
 map:
-	@git ls-files '*.lua' '*.ts' '*.js' '*.cs' '*.cpp' '*.h' '*.py'
+	@git ls-files "*.lua" "*.luau" "*.gd" "*.ts" "*.tsx" "*.js" "*.jsx" "*.cs" "*.cpp" "*.h" "*.py"
 
+find: export PC_Q := $(Q)
 find:
-	@git grep -n "$(Q)" -- '*.lua' '*.ts' '*.js' '*.cs' '*.cpp' '*.h' '*.py'
+	$(if $(strip $(Q)),,$(error Usage: make find Q=term))
+	@$(PY) -c "import os,subprocess,sys; sys.exit(subprocess.call(['git','grep','-n','-F','-e',os.environ['PC_Q'],'--','*.lua','*.luau','*.gd','*.ts','*.tsx','*.js','*.jsx','*.cs','*.cpp','*.h','*.py']))"
 
+show: export PC_F := $(F)
 show:
-	@cat -n "$(F)"
+	$(if $(strip $(F)),,$(error Usage: make show F=path))
+	@$(PY) -c "import os,pathlib; p=pathlib.Path(os.environ['PC_F']); print('\n'.join(f'{i}: {l}' for i,l in enumerate(p.read_text(encoding='utf-8',errors='replace').splitlines(),1)))"
 ```
 
 ## Format settings template

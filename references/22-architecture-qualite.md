@@ -22,7 +22,7 @@ Ce que chaque demande doit rendre, et où s'arrêter :
 
 Interdits : tout réécrire d'un coup, mélanger rangement et nouvelle fonction dans un même commit, inventer une architecture que le code n'a pas, ajouter une couche « au cas où ».
 
-Continuité (passé, présent, futur) : tout nouveau code et tout fichier modifié doit respecter `ARCHITECTURE.md` et `CONVENTIONS.md` ; le code ancien non conforme n'est pas réécrit en masse, il est migré progressivement dans des commits dédiés (avec ADR si la règle change) et vérifié par `arch_graph.py` + la commande de check du projet.
+Continuité (passé, présent, futur) : tout nouveau code et tout fichier modifié doit respecter `ARCHITECTURE.md` et `CONVENTIONS.md` ; le code ancien non conforme n'est pas réécrit en masse, il est migré progressivement dans des commits dédiés (avec ADR si la règle change) et vérifié par la commande de check du projet et, pour Unreal `*.Build.cs` ou Unity `*.asmdef` uniquement, par `arch_graph.py`.
 
 ## Niveaux de qualité
 Finir un niveau avant le suivant. S'il manque une pièce du niveau 1, écrire « niveau 1 non atteint » ; si trop de points ne sont pas vérifiés, écrire « indéterminé ». Un petit jeu solo prêt à être partagé s'arrête au niveau 2.
