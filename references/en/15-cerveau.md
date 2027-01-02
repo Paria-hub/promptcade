@@ -151,6 +151,7 @@ If no thread matches: look for the topic in the A to Z index, then in the softwa
 | A dungeon or interior | 09 › Interiors and dungeons; 09 › Hazards and map objects; 02 › Advanced light | key always reachable |
 | A multiplayer map | 09 › Multiplayer maps; 04 › Multiplayer; 09 › Map quality control | protected spawn |
 | An open world | 09 › Relief and geography; 09 › Biomes and zones; 02 › Optimization | loading in pieces |
+| A nanos world map | 09 › nanos world specifics (UE5 ADK); 06 › Unreal Engine | no raw physics in Level, `Sun` tag |
 | Realistic nature | 02 › Terrain and vegetation; 02 › Water; 05 › World effects | wind, variation between copies |
 | A horror mood | 07 › Horror; 05 › Mixing and space; 02 › Advanced light | silence, few jump scares |
 | Magic | 05 › Magic and energy; 05 › Particle basics; 02 › Shaders | one color per element |

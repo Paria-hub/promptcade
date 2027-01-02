@@ -17,10 +17,32 @@ import re
 import sys
 from pathlib import Path
 
-LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
+LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#([^)]*))?\)")
 REF_RE = re.compile(r"\b(\d{2})\s*›\s*([^|\n,;·)]+)")
 H2_RE = re.compile(r"^##\s+(.+?)\s*$")
+HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
 MAKE_BLOCK_RE = re.compile(r"```make\s*\n(.*?)```", re.DOTALL)
+
+
+def heading_slug(text: str) -> str:
+    s = text.strip().lower()
+    s = re.sub(r"[^\w\s-]", "", s, flags=re.UNICODE)
+    return re.sub(r"\s+", "-", s).strip("-")
+
+
+def extract_heading_slugs(path: Path) -> set[str]:
+    in_fence = False
+    slugs: set[str] = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        m = HEADING_RE.match(line)
+        if m:
+            slugs.add(heading_slug(m.group(1)))
+    return slugs
 
 
 def extract_h2(path: Path) -> list[str]:
@@ -40,6 +62,7 @@ def extract_h2(path: Path) -> list[str]:
 
 def check_links(root: Path, files: list[Path], errors: list[str]) -> int:
     checked = 0
+    slug_cache: dict[Path, set[str]] = {}
     for md in files:
         in_fence = False
         for line_no, line in enumerate(md.read_text(encoding="utf-8").splitlines(), start=1):
@@ -50,6 +73,7 @@ def check_links(root: Path, files: list[Path], errors: list[str]) -> int:
                 continue
             for m in LINK_RE.finditer(line):
                 target = m.group(1).strip()
+                anchor = m.group(2).strip() if m.group(2) else ""
                 if (
                     not target
                     or target.startswith(("http://", "https://", "mailto:", "file://"))
@@ -61,6 +85,15 @@ def check_links(root: Path, files: list[Path], errors: list[str]) -> int:
                 checked += 1
                 if not resolved.exists():
                     errors.append(f"BROKEN_LINK {md.relative_to(root)}:{line_no} -> {target}")
+                elif anchor and resolved.suffix.lower() == ".md":
+                    slugs = slug_cache.get(resolved)
+                    if slugs is None:
+                        slugs = extract_heading_slugs(resolved)
+                        slug_cache[resolved] = slugs
+                    if anchor.lower() not in slugs:
+                        errors.append(
+                            f"BROKEN_ANCHOR {md.relative_to(root)}:{line_no} -> {target}#{anchor}"
+                        )
     return checked
 
 
@@ -138,22 +171,32 @@ def check_makefile_template(root: Path, path: Path, errors: list[str]) -> None:
         errors.append(f"MISSING_MAKEFILE_BLOCK {path.relative_to(root)}")
         return
     block = m.group(1)
-    if "test: build" not in block:
-        errors.append(f"MAKEFILE_MISSING_DEP {path.relative_to(root)}: expected 'test: build'")
-    if "check: lint test" not in block:
-        errors.append(f"MAKEFILE_MISSING_CHECK {path.relative_to(root)}: expected 'check: lint test'")
-    # Check recipe lines under targets use tabs, not leading spaces
+    has_test_dep = False
+    has_check_dep = False
+    # Check actual non-comment target lines and recipe tabs
     in_target = False
     for line in block.splitlines():
-        if re.match(r"^[a-zA-Z0-9_.-]+:", line):
-            in_target = True
+        if line.lstrip().startswith("#"):
             continue
-        if not line.strip() or line.lstrip().startswith("#"):
-            if not line.strip():
-                in_target = False
+        if not line.strip():
+            in_target = False
+            continue
+        rule = re.match(r"^([a-zA-Z0-9_.-]+)\s*:\s*(.*)$", line)
+        if rule:
+            in_target = True
+            target_name, deps_part = rule.group(1), rule.group(2)
+            deps = deps_part.split("#", 1)[0].split()
+            if target_name == "test" and "build" in deps:
+                has_test_dep = True
+            if target_name == "check" and "lint" in deps and "test" in deps:
+                has_check_dep = True
             continue
         if in_target and line.startswith(" ") and not line.startswith("\t"):
             errors.append(f"MAKEFILE_SPACE_INDENT {path.relative_to(root)}: {line!r}")
+    if not has_test_dep:
+        errors.append(f"MAKEFILE_MISSING_DEP {path.relative_to(root)}: expected 'test: build'")
+    if not has_check_dep:
+        errors.append(f"MAKEFILE_MISSING_CHECK {path.relative_to(root)}: expected 'check: lint test'")
 
 
 def main(argv: list[str]) -> int:

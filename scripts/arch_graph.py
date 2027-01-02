@@ -89,6 +89,18 @@ def asmdef_guid(path: Path) -> str | None:
     return m.group(1) if m else None
 
 
+def add_module(modules: dict[str, dict], mod: str, engine: str, rel: str, deps: list[str]) -> str:
+    key = mod
+    if key in modules:
+        print(
+            f"Warning: duplicate module name '{mod}' ({modules[key]['source']} vs {rel}); keeping both.",
+            file=sys.stderr,
+        )
+        key = f"{mod} ({rel})"
+    modules[key] = {"engine": engine, "source": rel, "deps": deps}
+    return key
+
+
 def scan_project(root: Path, internal_only: bool = False) -> dict:
     modules: dict[str, dict] = {}
     guids: dict[str, str] = {}
@@ -99,15 +111,15 @@ def scan_project(root: Path, internal_only: bool = False) -> dict:
             fp = dp / name
             if name.endswith(".Build.cs"):
                 mod, deps, rel = parse_unreal_build_cs(fp, root)
-                modules[mod] = {"engine": "unreal", "source": rel, "deps": deps}
+                add_module(modules, mod, "unreal", rel, deps)
             elif name.endswith(".asmdef"):
                 parsed = parse_unity_asmdef(fp, root)
                 if parsed is not None:
                     mod, deps, rel = parsed
-                    modules[mod] = {"engine": "unity", "source": rel, "deps": deps}
+                    key = add_module(modules, mod, "unity", rel, deps)
                     guid = asmdef_guid(fp)
                     if guid:
-                        guids["GUID:" + guid] = mod
+                        guids["GUID:" + guid] = key
 
     for info in modules.values():
         resolved = set()
@@ -136,6 +148,10 @@ def scan_project(root: Path, internal_only: bool = False) -> dict:
     }
 
 
+def escape_mermaid_label(name: str) -> str:
+    return name.replace("\r", " ").replace("\n", " ").replace('"', "&quot;")
+
+
 def to_mermaid(report: dict) -> str:
     lines = ["flowchart TD"]
     if not report["modules"]:
@@ -146,12 +162,12 @@ def to_mermaid(report: dict) -> str:
     ids: dict[str, str] = {}
     for mod in sorted(report["modules"].keys()):
         ids[mod] = f"m{len(ids)}"
-        lines.append(f'  {ids[mod]}["{mod}"]')
+        lines.append(f'  {ids[mod]}["{escape_mermaid_label(mod)}"]')
     for edge in report["edges"]:
         dst = edge["to"]
         if dst not in ids:
             ids[dst] = f"m{len(ids)}"
-            lines.append(f'  {ids[dst]}["{dst}"]')
+            lines.append(f'  {ids[dst]}["{escape_mermaid_label(dst)}"]')
         lines.append(f"  {ids[edge['from']]} --> {ids[dst]}")
     return "\n".join(lines)
 

@@ -244,3 +244,12 @@ Dépôts vérifiés le 26/12/2026.
 | Interaction | trigger Collider | Trigger Box | hors sujet | ProximityPrompt |
 
 Avec Blender MCP : modules et objets créés par script, alignés sur une grille, puis exportés.
+
+## Spécificités nanos world (ADK UE5)
+Utilise la colonne **Unreal** ci-dessus et [06-moteurs.md](06-moteurs.md#unreal-engine), plus ces règles ADK :
+- Asset Pack isolé : tout créer dans `Content/MonPack/`, ne jamais modifier `NanosWorld/`
+- Pas de physique brute dans le Level : spawner les props physiques côté serveur en Lua (`Prop`) pour qu'ils soient synchronisés
+- GameMode Override vide : ne rien renseigner dans *World Settings* (géré par les scripts nanos world)
+- Tag `Sun` sur le ciel/soleil : permet au cycle jour/nuit du jeu de remplacer ton Blueprint
+- Player Start : placer les acteurs d'apparition (lus via `.GetMapSpawnPoints()`)
+- Map Package et cooking : déclarer la référence `.umap` et le nom de package dans l'Asset Pack, puis *cook* pour client/serveur

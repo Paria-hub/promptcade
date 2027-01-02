@@ -151,6 +151,7 @@ Si aucun fil ne correspond : chercher le sujet dans l'index A à Z, puis dans la
 | Un donjon ou un intérieur | 09 › Intérieurs et donjons ; 09 › Dangers et objets de map ; 02 › Lumière avancée | clé toujours atteignable |
 | Une map multijoueur | 09 › Maps multijoueur ; 04 › Multijoueur ; 09 › Contrôle qualité de map | apparition protégée |
 | Un monde ouvert | 09 › Relief et géographie ; 09 › Biomes et zones ; 02 › Optimisation | chargement par morceaux |
+| Une map nanos world | 09 › Spécificités nanos world (ADK UE5) ; 06 › Unreal Engine | pas de physique brute en Level, tag `Sun` |
 | Une nature réaliste | 02 › Terrain et végétation ; 02 › Eau ; 05 › Effets du monde | vent, variation des copies |
 | Une ambiance d'horreur | 07 › Horreur ; 05 › Mixage et espace ; 02 › Lumière avancée | silence, peu de sursauts |
 | De la magie | 05 › Magie et énergie ; 05 › Bases des particules ; 02 › Shaders | une couleur par élément |

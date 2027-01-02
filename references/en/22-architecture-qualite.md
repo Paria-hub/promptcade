@@ -22,6 +22,8 @@ What each request must deliver, and where to stop:
 
 Forbidden: rewriting everything at once, mixing tidying and a new feature in one commit, inventing an architecture the code does not have, adding a layer "just in case".
 
+Continuity (past, present, future): all new code and every modified file must follow `ARCHITECTURE.md` and `CONVENTIONS.md`; non-conforming legacy code is not rewritten all at once, it is migrated gradually in dedicated commits (with an ADR if the rule changes) and verified with `arch_graph.py` + the project's check command.
+
 ## Quality levels
 Finish one level before the next. If a piece of level 1 is missing, write "level 1 not reached"; if too many points are not checked, write "undetermined". A small solo game ready to be shared stops at level 2.
 
